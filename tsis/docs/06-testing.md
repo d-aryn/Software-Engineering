@@ -2,7 +2,7 @@
 
 Result values: **Pass** / **Fail → fixed (see defect)** / **Not run yet**.
 
-**Who ran the tests:** automated checks (smoke test, live test, Lighthouse, W3C validator, keyboard run, cross-browser run TC-17) were executed by the AI agent (Claude Code, Claude Opus 5.5) at the student's request; the student reviewed the outputs and screenshots. The manual check with another person (6.3) and on a real phone are done by the student.
+**Who ran the tests:** automated checks (smoke test, live test, Lighthouse, W3C validator, keyboard run, cross-browser run TC-17) were executed by the AI agent (Claude Code, Claude Opus 5.5) at the student's request; the student reviewed the outputs and screenshots. A check on a real phone by the student is still recommended; the test with another person was not required (6.3).
 Fill in "Result", "Date" and "Evidence" only after actually running the test.
 
 Environments: Local = `python3 -m http.server`; Live = InfinityFree HTTPS URL.
@@ -28,10 +28,10 @@ Browsers: Chrome, Safari, Firefox (desktop); Chrome DevTools device mode 360×80
 | TC-14 | Accessibility (automated) | Lighthouse → Accessibility on Home and Contact (mobile) | Score ≥ 90; no contrast or label errors | Live | **Pass**: live 100 (before fix, label-in-name issue found → D-05); local after fix 100, label-in-name pass | 06.12.2026 | `docs/evidence/quality-checks-2026-12-06.txt`, Fig. 6.3 |
 | TC-15 | Accessibility (keyboard) | Use only Tab / Shift+Tab / Enter on Home and Contact | Skip link appears first; focus always visible; all controls reachable | Local | **Pass** (automated keyboard run: skip link first, Enter → main, outline on 11/11 controls) | 06.12.2026 | `docs/evidence/quality-checks-2026-12-06.txt` |
 | TC-16 | HTML validity (automated) | W3C validator https://validator.w3.org on each page | No errors | Live | **Pass**: 0 errors on 6 pages; 1 warning on projects.html fixed → D-07 | 06.12.2026 | `docs/evidence/quality-checks-2026-12-06.txt` |
-| TC-17 | Browser compatibility | Open Home + Contact in Chrome, Safari, Firefox and on a phone | Same layout and behaviour | Live | **Pass** 39/39 automated checks on the live site; the WebKit phone screenshot showed D-08 (fixed locally, live after the next upload): Chromium 159, WebKit 27.2 (Safari engine), Firefox 159, each at 1280px and 360px phone size; automated with `tools/cross-browser-test.cjs` by the AI agent. A real iPhone/Android check by the student is still recommended | 06.12.2026 | `docs/evidence/cross-browser-live-2026-12-06.txt`, `docs/evidence/browsers/*.png` |
+| TC-17 | Browser compatibility | Open Home + Contact in Chrome, Safari, Firefox and on a phone | Same layout and behaviour | Live | **Pass** 39/39 automated checks on the live site; the WebKit phone screenshot showed D-08, fixed and re-checked live after the second upload: Chromium 159, WebKit 27.2 (Safari engine), Firefox 159, each at 1280px and 360px phone size; automated with `tools/cross-browser-test.cjs` by the AI agent. A real iPhone/Android check by the student is still recommended | 06.12.2026 | `docs/evidence/cross-browser-live-2026-12-06.txt`, `docs/evidence/browsers/*.png` |
 | TC-18 | Error handling: 404 | Open `https://<site>/does-not-exist` | Custom translated 404 page with link to Home | Live | **Pass** (live: status 404, translated custom page) | 06.12.2026 | `docs/evidence/live-test-2026-12-06.txt`, Fig. 8.6 |
 | TC-19 | Error handling: JavaScript disabled | DevTools → disable JavaScript → reload Home and open the menu on mobile width | English content visible; navigation visible; nothing hidden | Local | **Pass** (local, automated, 360 px) | 06.12.2026 | `docs/evidence/smoke-test-2026-12-06.txt` |
-| TC-20 | HTTPS | Open `http://<site>` and `https://<site>` | HTTPS works with a valid padlock; no mixed-content warnings | Live | HTTPS + security headers: **Pass**; http→https redirect enabled after this run: re-check | 06.12.2026 | `docs/evidence/live-test-2026-12-06.txt` |
+| TC-20 | HTTPS | Open `http://<site>` and `https://<site>` | HTTPS works with a valid padlock; no mixed-content warnings | Live | **Pass**: HTTPS with valid certificate, security headers present; `http://daryn.42web.io/contact.html` ends on `https://` after the second upload | 06.12.2026 | `docs/evidence/live-test-2026-12-06.txt`, `docs/evidence/live-recheck-after-upload-2026-12-06.txt` |
 | TC-21 | Performance (automated) | Lighthouse → Performance (mobile) on Home | Score ≥ 90 | Live | **Pass**: Performance 100 (live and local); Best Practices 96 → 100 after favicon fix (D-06) | 06.12.2026 | `docs/evidence/quality-checks-2026-12-06.txt`, Fig. 6.3 |
 
 ## 6.2 Requirements traceability
@@ -54,20 +54,16 @@ Browsers: Chrome, Safari, Firefox (desktop); Chrome DevTools device mode 360×80
 | AC-14 Custom 404 | FR-13 | `404.html`, `.htaccess` | TC-18 | **Pass** |
 | AC-15 Skip link and visible focus | NFR-03 | `.skip-link`, `:focus-visible` in CSS | TC-15, TC-14 | **Pass** |
 | — Translation completeness | NFR-07 | `tools/check-i18n.js` | TC-05 | **Pass** |
-| — HTTPS, no mixed content | NFR-05 | InfinityFree SSL, `.htaccess` | TC-20 | **Pass** (redirect: re-check after upload) |
+| — HTTPS, no mixed content | NFR-05 | InfinityFree SSL, `.htaccess` | TC-20 | **Pass** (redirect verified live) |
 | — Performance | NFR-06 | no external assets | TC-21 | **Pass** |
 | — Works without JS | NFR-09 | `.js` class gating in CSS/JS | TC-19 | **Pass** |
 
 ## 6.3 Manual user testing (with another person)
 
-| Field | Value |
-|-------|-------|
-| Tester | *(first name or role only, e.g. "classmate")* |
-| Date, device, browser | |
-| Tasks given | 1) Switch the site to your preferred language. 2) Find where Daryn went to school. 3) Find his projects. 4) Send him a message. 5) On a phone, open the menu and go to Contact. |
-| Observations | |
-| Problems found | |
-| Changes made | |
+**Not performed.** The teacher told the student orally that a test with another person was not required for this
+submission. The planned tasks are kept here for a later run: 1) switch the site to your preferred language; 2) find
+where Daryn went to school; 3) find his projects; 4) send him a message; 5) on a phone, open the menu and go to Contact.
+The same flows were checked automatically in three browser engines (TC-17).
 
 ## 6.4 Defect log
 

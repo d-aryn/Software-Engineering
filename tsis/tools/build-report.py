@@ -35,7 +35,7 @@ SCREENSHOTS = {
     "06-testing.md": [
         "Fig. 6.2 TC-10/TC-13 Contact form errors after switching to Kazakh (live site)",
         "Fig. 6.3 TC-14/TC-21 Lighthouse report, live site, mobile (before fixes D-05, D-06)",
-        "Fig. 6.6 Manual test with another person",
+        "Fig. 6.6 TC-17 Contact form in WebKit (Safari engine), 360 px, live site after the D-08 fix",
     ],
     "08-deployment.md": [
         "Fig. 8.1 Home page, Kazakh, desktop, address bar with https://",
@@ -171,8 +171,8 @@ cover = """
     <tr><th>Student</th><td>Nursadyk Daryn</td></tr>
     <tr><th>Programme</th><td>Information Systems, 3rd year</td></tr>
     <tr><th>Public URL</th><td>https://daryn.42web.io</td></tr>
-    <tr><th>Repository</th><td>&lt;GitHub link&gt;</td></tr>
-    <tr><th>Final commit</th><td>&lt;commit id&gt;</td></tr>
+    <tr><th>Repository</th><td>https://github.com/d-aryn/Software-Engineering (folder tsis/)</td></tr>
+    <tr><th>Final commit</th><td>5ec8287 (website code)</td></tr>
     <tr><th>Vibe coding tool</th><td>Claude Code (VS Code extension), model Claude Opus 5.5</td></tr>
     <tr><th>Hosting</th><td>InfinityFree, free subdomain</td></tr>
     <tr><th>Date</th><td>06.12.2026</td></tr>

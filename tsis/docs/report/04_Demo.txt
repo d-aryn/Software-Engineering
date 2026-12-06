@@ -2,9 +2,9 @@ Software Engineering - TSIS #01 - Nursadyk Daryn
 Vibe-Coded Personal Website
 
 Public URL (HTTPS):   https://daryn.42web.io
-Repository:           <GitHub link>
-Final commit:         <git rev-parse --short HEAD>
-Release:              <tag, e.g. v1.0>
+Repository:           https://github.com/d-aryn/Software-Engineering  (project folder: tsis/)
+Final commit:         5ec8287 (website code, folder tsis/; later commits change only the report documents)
+Release:              no git tag; deployed files = tsis_release.zip (same files as tsis/ at the commit above, without docs/ and tools/)
 Launch date:          06.12.2026
 Vibe coding tool:     Claude Code (VS Code extension), model Claude Opus 5.5
 Hosting:              InfinityFree, free subdomain daryn.42web.io

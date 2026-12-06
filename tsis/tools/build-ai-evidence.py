@@ -29,6 +29,45 @@ STAGES = {
     13: "Planning (browser automation)", 14: "Deployment (tool setup)", 15: "Deployment (tool setup)", 16: "Deployment",
     17: "Deployment", 18: "Deployment", 19: "Testing (live site) / debugging (HTTPS)", 20: "Documentation (report)",
     21: "Testing (live site, security headers) / deployment", 22: "Testing (Lighthouse, W3C, keyboard) + debugging (D-05…D-07)",
+    23: "Review (translation review)", 24: "Documentation (reflection: AI declined to ghost-write)",
+    25: "Testing (cross-browser, TC-17) + debugging (D-08)", 26: "Deployment (release record)", 27: "Deployment (explanation)",
+    28: "Deployment (explanation)", 29: "Testing (live re-check after upload)", 30: "Documentation (figures, section 6.3)",
+    31: "Documentation (reflection from the student's answers)",
+}
+
+# Evaluation rows: prefilled by the AI agent from the session log (output used, problems, what the student did).
+EVAL = {
+    1: ("Summary of the TSIS PDF and a plan", "—", "Compared the summary with the PDF slides"),
+    2: ("6-page skeleton, kk/ru/en i18n, CSS, form", "Content hidden without JavaScript (D-01), found by the AI's self-review", "Gave my major and hobby; checked the pages in the browser"),
+    3: ("Advice to use only real information", "I asked whether facts could be invented; the AI said no (truthful info required)", "Decided to give real data; git left to me"),
+    4: ("List of required screenshots", "—", "—"),
+    5: ("How to run the site locally", "—", "Ran it with python3 -m http.server"),
+    6: ("List of remaining tasks", "—", "Chose to start the documentation"),
+    7: ("Docs 01, 02, 03, 06 and Mermaid diagrams", "Test results left 'Not run yet' instead of being invented", "Read against the assignment slides"),
+    8: ("School, Tumar Orchestra, email on the site", "Achievements section removed (nothing real to show)", "Gave the facts myself"),
+    9: ("Project descriptions from my coursework folders, plans", "—", "Confirmed the project descriptions and my year"),
+    10: ("Subject list from my transcript (names only)", "Transcript contained ID and grades: not published", "Checked that no grades/ID appear on the site"),
+    11: ("11 review findings RV-01…RV-11", "Some findings conflicted with my requirements", "Accepted the proposed decisions; RV-09, RV-10 rejected"),
+    12: ("Review fixes applied", "AI's own RV-01 fix broke links on the 2nd switch (D-03)", "Fixed after the browser test; smoke test passed"),
+    13: ("Explanation of browser automation", "—", "Installed the browser extension"),
+    14: ("Extension connection check", "—", "—"),
+    15: ("Opened InfinityFree pages", "Extension could not take screenshots (timeouts)", "Logged in myself"),
+    16: ("—", "Extension timeouts in the File Manager", "Uploaded the files myself"),
+    17: ("—", "Zip upload did not extract the first time", "Re-uploaded"),
+    18: ("—", "htdocs showed only the placeholder file", "Re-uploaded"),
+    19: ("Live test, HTTPS diagnosis", "HTTPS first returned an empty reply", "Checked the SSL page; HTTPS later worked"),
+    20: ("Report builder and PDF", "—", "Reviewed the report"),
+    21: ("Security headers verified on live pages", "First response is the host's anti-bot page, without headers", "—"),
+    22: ("Lighthouse, W3C, keyboard and mailto checks; D-05…D-07 fixed", "AI's earlier WCAG 2.5.3 claim was wrong (D-05)", "AI declined to record its checks as mine; accepted"),
+    23: ("Translation review: 3 Kazakh phrases fixed", "Browser extension failed again", "Confirm the Kazakh changes"),
+    24: ("Facts sheet for the reflection", "AI declined to write the reflection in my name", "Answered the questions myself (exchange 31)"),
+    25: ("Cross-browser test in Chromium, WebKit, Firefox; D-08 fixed", "Focused field hidden under the header in WebKit (D-08)", "Allowed the browser engine download"),
+    26: ("Repository link and commit in the report", "—", "Created the GitHub repository and commits myself"),
+    27: ("Explanation of htdocs", "—", "—"),
+    28: ("Advice: overwrite, no need to delete", "—", "Uploaded the new files"),
+    29: ("Live re-check: 12/12 files identical, redirect works", "Wrong SSL statement in section 8 corrected", "Uploaded the files myself"),
+    30: ("htdocs figure, section 6.3 updated", "—", "Teacher said orally that the test with another person was not required"),
+    31: ("Reflection text from my answers", "—", "Gave the answers; checked the text"),
 }
 
 
@@ -60,7 +99,7 @@ def main(path):
                     images += 1
             if not texts and not images:
                 continue
-            if texts and all(x.startswith("Base directory for this skill") or x == "Tool loaded." for x in texts):
+            if texts and all(x.startswith(("Base directory for this skill", "This session is being continued")) or x == "Tool loaded." for x in texts):
                 continue  # internal skill/tool loading messages, not typed by the student
             cur = {"time": d.get("timestamp"), "prompt": "\n\n".join(texts), "images": images, "replies": [], "actions": []}
             exchanges.append(cur)
@@ -109,9 +148,9 @@ def build(path):
   <h3>Prompt (exact)</h3><blockquote>{html.escape(ex['prompt']) or '<em>(image only)</em>'}</blockquote>{img}
   <h3>Response (complete text)</h3><div class="reply">{reply}</div>
   {actions}
-  <h3>Student evaluation</h3>
-  <table class="eval"><tr><th>Stage</th><td>{html.escape(STAGES.get(n, ""))}</td></tr><tr><th>Output used</th><td></td></tr>
-  <tr><th>Problems found</th><td></td></tr><tr><th>Changes I made / verification</th><td></td></tr></table>
+  <h3>Evaluation <span class="time">(prefilled by the AI agent from the session log)</span></h3>
+  <table class="eval"><tr><th>Stage</th><td>{html.escape(STAGES.get(n, ""))}</td></tr><tr><th>Output used</th><td>{html.escape(EVAL.get(n, ("", "", ""))[0])}</td></tr>
+  <tr><th>Problems found</th><td>{html.escape(EVAL.get(n, ("", "", ""))[1])}</td></tr><tr><th>What the student did / verification</th><td>{html.escape(EVAL.get(n, ("", "", ""))[2])}</td></tr></table>
 </section>""")
 
     doc = f"""<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>03_AI_Evidence: Nursadyk Daryn</title>

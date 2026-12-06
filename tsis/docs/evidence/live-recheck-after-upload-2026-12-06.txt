@@ -1,0 +1,18 @@
+Live re-check after the second upload, executed by the AI agent (Claude Code) on 2026-12-06 21:03 +05; reviewed by the student.
+
+SAME    200 index.html text/html; charset=UTF-8
+SAME    200 education.html text/html; charset=UTF-8
+SAME    200 activities.html text/html; charset=UTF-8
+SAME    200 projects.html text/html; charset=UTF-8
+SAME    200 contact.html text/html; charset=UTF-8
+SAME    200 404.html text/html; charset=UTF-8
+SAME    200 favicon.svg image/svg+xml
+SAME    200 css/style.css text/css
+SAME    200 js/i18n.js application/javascript
+SAME    200 js/main.js application/javascript
+SAME    200 js/contact.js application/javascript
+SAME    200 js/translations.js application/javascript
+kk button aria-label: ҚАЗ, Қазақша
+404 status: 404
+CSP: true nosniff: nosniff
+http://daryn.42web.io/contact.html -> final URL: https://daryn.42web.io/contact.html?i=1&lang=en

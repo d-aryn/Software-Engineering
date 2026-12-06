@@ -1,4 +1,4 @@
-TC-17 cross-browser run against https://daryn.42web.io on 2026-12-06T15:54:12.190Z
+TC-17 cross-browser run against https://daryn.42web.io on 2026-12-06T16:03:20.455Z
 PASS  chromium 159.0.8154.6 desktop: home loads, no horizontal scroll (scrollWidth 1280)
 PASS  chromium 159.0.8154.6 desktop: switch to kk 
 PASS  chromium 159.0.8154.6 desktop: Contact URL keeps ?lang (/contact.html?lang=kk)

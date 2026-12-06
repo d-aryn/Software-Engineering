@@ -131,12 +131,12 @@ analytics, cookies, advertising; comments; paid hosting or domain; languages bey
 | 2 | 06.12.2026 | Real content, deployment, testing, review, report | B-06 … B-11 |
 
 ## 1.11 Changes after teacher supervision checkpoints
-*(Fill in honestly after each checkpoint; write "no checkpoint held" if one did not take place.)*
+No supervision checkpoints took place during this project.
 
 | Checkpoint | Date | Feedback received | What changed |
 |------------|------|-------------------|--------------|
-| #01 Requirements approval | | | |
-| #02 Design approval | | | |
-| #03 Prototype review | | | |
-| #04 Quality review | | | |
-| #05 Launch review | | | |
+| #01 Requirements approval | — | No checkpoint held | — |
+| #02 Design approval | — | No checkpoint held | — |
+| #03 Prototype review | — | No checkpoint held | — |
+| #04 Quality review | — | No checkpoint held | — |
+| #05 Launch review | — | No checkpoint held | — |
