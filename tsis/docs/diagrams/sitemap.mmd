@@ -1,0 +1,18 @@
+%% Sitemap of the personal website
+flowchart TD
+    H["Home<br/>index.html<br/>intro · future plans"]
+    E["Education<br/>education.html<br/>KBTU · major · school · subjects"]
+    A["Hobbies & activities<br/>activities.html<br/>dombra · extracurricular (Tumar Orchestra)"]
+    P["Projects<br/>projects.html"]
+    C["Contact<br/>contact.html<br/>form · links · privacy statement"]
+    N["404<br/>404.html"]
+
+    H --> E
+    H --> A
+    H --> P
+    H --> C
+    E <--> A
+    A <--> P
+    P <--> C
+    C -.->|footer link on every page| C
+    N -->|back to home| H

@@ -1,0 +1,30 @@
+Live-site test run: 2026-12-06, https://daryn.42web.io, Chromium (Playwright)
+
+PASS  TC-20 HTTPS page loads https://daryn.42web.io/index.html?lang=kk&i=1
+FAIL  TC-20 CSP header present (missing)
+FAIL  TC-20 nosniff header 
+PASS  TC-02 kk: html lang + title Дарын Нұрсадық — Басты бет
+PASS  TC-06 Kazakh letters render 
+PASS  TC-01/03 education opens in ru 
+PASS  TC-01/03 activities opens in ru 
+PASS  TC-01/03 projects opens in ru 
+PASS  TC-01/03 contact opens in ru 
+PASS  TC-09 no failed requests (pages, CSS, JS) 
+PASS  TC-10 empty form shows 3 errors 
+PASS  TC-13 errors re-translated to kk 
+PASS  TC-18 custom 404 page status 404, title "Дарын Нұрсадық — Бет табылмады"
+PASS  TC-07 mobile 360: no horizontal scroll 
+PASS  TC-08 mobile menu opens 
+INFO  http:// request ended at http://daryn.42web.io/index.html?i=1&lang=en
+FAIL  no JS errors on live site Failed to load resource: the server responded with a status of 404 (Not Found)
+
+Notes:
+- 'CSP/nosniff missing' refers to the first response, which is InfinityFree's anti-bot check page (served before the site).
+  Re-check of the real responses:
+    200 https://daryn.42web.io/index.html | server: openresty | csp: no | nosniff: no | content-type: text/html
+    200 https://daryn.42web.io/index.html?i=1 | server: openresty | csp: yes | nosniff: nosniff | content-type: text/html; charset=UTF-8
+    200 https://daryn.42web.io/css/style.css | server: openresty | csp: yes | nosniff: nosniff | content-type: text/css
+    200 https://daryn.42web.io/css/style.css | server: openresty | csp: yes | nosniff: nosniff | content-type: text/css
+  => security headers present on site pages and assets: PASS
+- 'JS errors' entry is the expected 404 of the document in the TC-18 check (navigating to /does-not-exist.html); no script errors.
+- http:// was not redirected because the redirect (RV-03) was still disabled at this time.

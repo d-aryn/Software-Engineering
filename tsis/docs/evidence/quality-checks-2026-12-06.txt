@@ -1,0 +1,54 @@
+Automated checks executed by the AI agent (Claude Code, Claude Opus 5.5) on 2026-12-06; results reviewed by the student.
+
+== W3C Nu HTML validator (https://validator.w3.org/nu/), files posted directly
+index.html: 0 errors, 0 warnings
+education.html: 0 errors, 0 warnings
+activities.html: 0 errors, 0 warnings
+contact.html: 0 errors, 0 warnings
+404.html: 0 errors, 0 warnings
+projects.html: 0 errors, 1 warnings
+projects.html (after fix): 0 errors, 0 warnings
+
+== Lighthouse 12, mobile, LIVE site https://daryn.42web.io (before fix)
+performance 100, accessibility 100, best-practices 96
+findings: favicon.ico 404 (console error) -> D-06; language buttons label-content-name-mismatch -> D-05; redirect ?i=1 = InfinityFree anti-bot (hosting limitation)
+
+== Lighthouse 12, mobile, LOCAL fixed version
+index.html: performance 100, accessibility 100, best-practices 100 (label-in-name pass, no console errors)
+contact.html: performance 100, accessibility 100, best-practices 100
+
+== Local smoke test after fixes (tools/smoke-test.cjs)
+PASS  default lang from browser (en) 
+PASS  switch to kk: html lang 
+PASS  switch to kk: title Дарын Нұрсадық — Басты бет
+PASS  nav link tagged kk 
+PASS  second switch re-tags links (RV-01 fix) 
+PASS  language kept on next page 
+PASS  education shows school (ru) 
+PASS  subjects listed 
+PASS  RV-01: language survives with localStorage blocked 
+PASS  empty form: 3 errors 
+PASS  focus on first invalid field 
+PASS  errors re-translated to kk 
+PASS  invalid email + short message errors 
+PASS  mobile: nav hidden before toggle 
+PASS  mobile: nav opens 
+PASS  mobile: Escape closes 
+PASS  mobile 360px no horizontal scroll: index (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: education (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: activities (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: projects (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: contact (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: 404 (scrollWidth 360)
+PASS  RV-06: language button height >= 40px (40px)
+PASS  no JS: content visible 
+PASS  no JS: nav visible on mobile 
+PASS  TC-15 first Tab focuses skip link 
+PASS  TC-15 skip link visible when focused 
+PASS  TC-15 Enter moves focus to main 
+PASS  TC-15 visible focus outline on every focused control (11/11)
+PASS  WCAG 2.5.3 language button names contain visible text 
+PASS  TC-12 valid form opens mailto to the site owner mailto:d_nursadyk@kbtu.kz?subject=Сообщение с сайта: Тест&body=Проверка формы об
+PASS  TC-12 subject translated (ru) 
+PASS  favicon.svg served 
+PASS  no JS errors in console 

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>TSIS #01 Report: Nursadyk Daryn</title>
+<style>
+@page { size: A4; margin: 16mm 14mm; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1f2328; }
+h1 { font-size: 24pt; margin: 0 0 6pt; color: #0a4652; }
+h2 { font-size: 15pt; color: #0e5e6f; border-bottom: 2px solid #0e5e6f; padding-bottom: 3pt; margin-top: 0; }
+h3 { font-size: 12pt; color: #0a4652; margin-top: 14pt; }
+h4, h5 { font-size: 10.5pt; margin-top: 10pt; }
+.chapter { break-before: page; }
+.cover { padding-top: 40mm; }
+.kicker { color: #9a5216; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 9pt; }
+.sub { font-size: 13pt; color: #555e69; margin-bottom: 18pt; }
+.meta { width: auto; } .meta th { text-align: left; width: 40mm; background: none; }
+.toc-title { margin-top: 24pt; border: 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.6pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #cfc8bb; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #efe9df; }
+code { font-family: Menlo, Consolas, monospace; font-size: 8.5pt; background: #f2eee7; padding: 0 2pt; border-radius: 2pt; }
+pre { font-family: Menlo, Consolas, monospace; font-size: 7.8pt; background: #f7f3ec; border: 1px solid #e3dccf; padding: 6pt; white-space: pre-wrap; page-break-inside: avoid; }
+pre.mermaid { background: #fff; border: 0; text-align: center; }
+blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3px solid #9a5216; background: #faf7f2; }
+figure { margin: 10pt 0; page-break-inside: avoid; }
+figcaption { font-size: 8.5pt; color: #555e69; text-align: center; margin-top: 3pt; }
+.shot img { max-width: 100%; max-height: 120mm; display: block; margin: 0 auto; border: 1px solid #cfc8bb; }
+.shot .slot { height: 55mm; border: 2px dashed #9a5216; display: flex; align-items: center; justify-content: center; color: #9a5216; font-weight: 600; }
+a { color: #0e5e6f; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });</script>
+</head><body>
+
+<section class="cover">
+  <p class="kicker">Kazakh-British Technical University · Software Engineering</p>
+  <h1>TSIS #01: Vibe-Coded Personal Website</h1>
+  <p class="sub">Report (01_Report.pdf)</p>
+  <table class="meta">
+    <tr><th>Student</th><td>Nursadyk Daryn</td></tr>
+    <tr><th>Programme</th><td>Information Systems, 3rd year</td></tr>
+    <tr><th>Public URL</th><td>https://daryn.42web.io</td></tr>
+    <tr><th>Repository</th><td>&lt;GitHub link&gt;</td></tr>
+    <tr><th>Final commit</th><td>&lt;commit id&gt;</td></tr>
+    <tr><th>Vibe coding tool</th><td>Claude Code (VS Code extension), model Claude Opus 5.5</td></tr>
+    <tr><th>Hosting</th><td>InfinityFree, free subdomain</td></tr>
+    <tr><th>Date</th><td>06.12.2026</td></tr>
+  </table>
+  <h2 class="toc-title">Contents</h2>
+  <ol class="toc">
+    <li>Requirements baseline and Agile plan</li><li>Content, privacy and ethical review</li>
+    <li>Software design and UML</li><li>Vibe-coded implementation</li>
+    <li>Multilingual and accessible experience</li><li>Testing, security and quality</li>
+    <li>AI workflow and agentic code review</li><li>Deployment and launch</li><li>Reflection</li>
+    <li>Appendices: AI-use record, automated test output</li>
+  </ol>
+</section>
+
+<section class="chapter"><h2>T1. Requirements baseline and Agile plan</h2>
+<h3>1.1 Project vision</h3>
+<p>A small, trustworthy personal website that presents Daryn Nursadyk, an Information Systems student at Kazakh-British Technical University (KBTU), in <strong>Kazakh, Russian and English</strong>, on desktop and mobile.</p>
+<h3>1.2 Target audience and user goals</h3>
+<table><thead><tr><th>Audience</th><th>Goal on the site</th></tr></thead><tbody><tr><td>Course teacher / teaching assistants</td><td>Check the required content, the three languages and the engineering evidence</td></tr><tr><td>Potential employers / internship recruiters</td><td>Quickly see education, skills, projects and a way to get in touch</td></tr><tr><td>Classmates and university community</td><td>Learn about interests (dombra), activities and projects</td></tr><tr><td>Family and friends (Kazakh/Russian speakers)</td><td>Read the site in their own language</td></tr></tbody></table>
+<h3>1.3 Scope</h3>
+<p><strong>In scope:</strong> 5 content pages + 404 page; kk/ru/en for all texts, navigation, buttons, validation messages and page metadata; responsive layout; contact form (client-side, mailto); privacy statement; deployment on InfinityFree free subdomain over HTTPS.</p>
+<p><strong>Exclusions (out of scope):</strong> login/authentication and private areas; server-side database; blog or CMS; analytics, cookies, advertising; comments; paid hosting or domain; languages beyond kk/ru/en.</p>
+<h3>1.4 Constraints</h3>
+<ul><li>Free InfinityFree hosting only (static files + PHP, no outgoing PHP <code>mail()</code>, shared server, possible downtime).</li><li>No purchases: hosting, domain or AI subscriptions. Free AI tiers only.</li><li>Individual work; deadline 06.12.2026 23:59.</li><li>Only truthful information; no ID number, home address, phone, grades or documents.</li></ul>
+<h3>1.5 Risks</h3>
+<table><thead><tr><th>ID</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead><tbody><tr><td>R-01</td><td>AI generates false or exaggerated personal claims</td><td>High</td><td>High</td><td>Every fact is supplied by the owner; unknown items stay marked <code>todo</code></td></tr><tr><td>R-02</td><td>Machine translation is wrong or unnatural in Kazakh</td><td>Medium</td><td>Medium</td><td>Owner reviews all kk/ru texts; one key per string</td></tr><tr><td>R-03</td><td>Personal data is overshared</td><td>Medium</td><td>High</td><td>Public/private/omitted classification (T2) before publishing</td></tr><tr><td>R-04</td><td>InfinityFree outage or slow SSL activation</td><td>Medium</td><td>Medium</td><td>Deploy early; keep local copy and Git backup; record limitations</td></tr><tr><td>R-05</td><td>Missing deadline</td><td>Medium</td><td>High</td><td>Two short iterations, prioritised backlog (MoSCoW)</td></tr><tr><td>R-06</td><td>Site breaks when JavaScript fails</td><td>Low</td><td>Medium</td><td>English text in HTML as fallback; content visible without JS</td></tr></tbody></table>
+<h3>1.6 Functional requirements</h3>
+<table><thead><tr><th>ID</th><th>Requirement</th></tr></thead><tbody><tr><td>FR-01</td><td>The Home page shows a short introduction and a clearly visible language selector.</td></tr><tr><td>FR-02</td><td>Every page lets the visitor switch between Kazakh, Russian and English with one click.</td></tr><tr><td>FR-03</td><td>The chosen language is remembered across pages and is reflected in the URL (<code>?lang=</code>), so a shared link opens in the same language.</td></tr><tr><td>FR-04</td><td>The Education page shows KBTU, the major (Information Systems) and the previous high school.</td></tr><tr><td>FR-05</td><td>The Education page lists completed subjects with short, accurate descriptions.</td></tr><tr><td>FR-06</td><td>The Hobbies &amp; activities page shows hobbies (dombra) and extracurricular activities (Tumar Orchestra). Achievements are shown only if they are real; none are claimed in this release.</td></tr><tr><td>FR-07</td><td>The Projects page presents projects or evidence of skills, with links only when they are safe to publish.</td></tr><tr><td>FR-08</td><td>The Home page shows future study or career plans.</td></tr><tr><td>FR-09</td><td>The Contact page provides a form that validates name, email and message and shows error messages in the current language.</td></tr><tr><td>FR-10</td><td>A valid contact form opens the visitor's email app with a prefilled message; no data is stored on the server.</td></tr><tr><td>FR-11</td><td>Every page links to a privacy statement.</td></tr><tr><td>FR-12</td><td>Every page has the same main navigation, marks the current page, and on small screens collapses into a menu button.</td></tr><tr><td>FR-13</td><td>A non-existent URL shows a translated 404 page with a link back to Home.</td></tr></tbody></table>
+<h3>1.7 Non-functional requirements</h3>
+<table><thead><tr><th>ID</th><th>Category</th><th>Requirement (measurable)</th></tr></thead><tbody><tr><td>NFR-01</td><td>Responsiveness</td><td>Layout works from 360 px to 1920 px width with no horizontal scrolling.</td></tr><tr><td>NFR-02</td><td>Usability</td><td>Any page is reachable from any other page in one click; the language switch is visible without scrolling.</td></tr><tr><td>NFR-03</td><td>Accessibility</td><td>Text contrast ≥ 4.5:1; all controls usable by keyboard with visible focus; skip link; correct <code>lang</code> attribute; <code>alt</code> on all images; Lighthouse Accessibility ≥ 90.</td></tr><tr><td>NFR-04</td><td>Privacy</td><td>No cookies, analytics or third-party requests; no ID number, address, phone, grades or documents published. Only the language choice is stored, in localStorage.</td></tr><tr><td>NFR-05</td><td>Security</td><td>Site served over HTTPS; no secrets in the repository; form input validated and length-limited; no server-side processing of visitor data.</td></tr><tr><td>NFR-06</td><td>Performance</td><td>No external libraries or fonts; each page &lt; 200 KB excluding photos; Lighthouse Performance (mobile) ≥ 90.</td></tr><tr><td>NFR-07</td><td>Maintainability</td><td>All visible strings live in <code>js/translations.js</code>; <code>node tools/check-i18n.js</code> passes; README and AGENTS.md describe structure and commands.</td></tr><tr><td>NFR-08</td><td>Compatibility</td><td>Works in current Chrome, Firefox, Safari and Edge, and on Android/iOS mobile browsers.</td></tr><tr><td>NFR-09</td><td>Dependability</td><td>Without JavaScript the content stays visible (English fallback); a custom 404 page handles wrong URLs; text uses UTF-8.</td></tr></tbody></table>
+<h3>1.8 User stories and acceptance criteria</h3>
+<p><strong>US-01</strong> — As a Kazakh-speaking visitor, I want to switch the site to Kazakh so that I can read it in my language. <em>(FR-02, FR-03)</em></p>
+<ul><li><strong>AC-01</strong> Given any page shown in English, When I click "ҚАЗ", Then the navigation, content, buttons and page title change to Kazakh and <code>&lt;html lang="kk"&gt;</code> is set.</li><li><strong>AC-02</strong> Given I selected Russian on one page, When I open another page from the menu, Then that page opens in Russian.</li><li><strong>AC-03</strong> Given I copy a URL containing <code>?lang=en</code>, When someone opens it, Then the page opens in English.</li></ul>
+<p><strong>US-02</strong> — As a recruiter, I want to see Daryn's university, major and school quickly so that I can judge his background. <em>(FR-04, FR-05)</em></p>
+<ul><li><strong>AC-04</strong> Given the Home page, When I click "Education", Then I see KBTU, the major "Information Systems" and the previous high school.</li><li><strong>AC-05</strong> Given the Education page, When I scroll to "Completed subjects", Then each subject has a name and a short description in the current language.</li></ul>
+<p><strong>US-03</strong> — As a classmate, I want to learn about Daryn's hobbies and activities so that I know what he does outside class. <em>(FR-06)</em></p>
+<ul><li><strong>AC-06</strong> Given the Hobbies &amp; activities page, When it loads, Then I see the hobbies section (dombra) and the extracurricular section (Tumar Orchestra) in the current language.</li></ul>
+<p><strong>US-04</strong> — As a recruiter, I want to see projects so that I can assess practical skills. <em>(FR-07)</em></p>
+<ul><li><strong>AC-07</strong> Given the Projects page, When it loads, Then each project shows a title, a short description and the technologies used in the current language; source code of graded coursework is not linked.</li></ul>
+<p><strong>US-05</strong> — As a mobile visitor, I want a menu that fits my phone so that I can navigate easily. <em>(FR-12, NFR-01)</em></p>
+<ul><li><strong>AC-08</strong> Given a 360 px wide screen, When I tap the menu button, Then the links appear in a vertical list and the page has no horizontal scroll.</li><li><strong>AC-09</strong> Given the mobile menu is open, When I press Escape, Then the menu closes and focus returns to the menu button.</li></ul>
+<p><strong>US-06</strong> — As a visitor, I want to contact Daryn without needing his phone number so that I can reach him safely. <em>(FR-09, FR-10)</em></p>
+<ul><li><strong>AC-10</strong> Given the empty contact form, When I press "Send", Then an error appears next to each empty field in the current language and focus moves to the first invalid field.</li><li><strong>AC-11</strong> Given an invalid email such as <code>abc@</code>, When I press "Send", Then the message "Please enter a valid email address" (or its kk/ru version) appears.</li><li><strong>AC-12</strong> Given all fields are valid, When I press "Send", Then my email app opens with the message prefilled.</li></ul>
+<p><strong>US-07</strong> — As a privacy-conscious visitor, I want to know what data the site collects so that I can trust it. <em>(FR-11, NFR-04)</em></p>
+<ul><li><strong>AC-13</strong> Given any page, When I click "Privacy" in the footer, Then I see the privacy statement in the current language.</li></ul>
+<p><strong>US-08</strong> — As a visitor who followed a broken link, I want a helpful error page so that I am not lost. <em>(FR-13)</em></p>
+<ul><li><strong>AC-14</strong> Given the deployed site, When I open a non-existent URL, Then I see the translated 404 page with a link back to Home.</li></ul>
+<p><strong>US-09</strong> — As a keyboard user, I want to navigate without a mouse so that the site is accessible to me. <em>(NFR-03)</em></p>
+<ul><li><strong>AC-15</strong> Given any page, When I press Tab once, Then a "Skip to main content" link appears, and every following control shows a visible focus outline.</li></ul>
+<h3>1.9 Prioritised backlog (MoSCoW)</h3>
+<table><thead><tr><th>#</th><th>Item</th><th>Stories / reqs</th><th>Priority</th><th>Iteration</th><th>Status</th></tr></thead><tbody><tr><td>B-01</td><td>Page skeleton, shared navigation, footer</td><td>FR-12</td><td>Must</td><td>1</td><td>Done</td></tr><tr><td>B-02</td><td>kk/ru/en dictionary and language switcher with memory</td><td>US-01, FR-02, FR-03</td><td>Must</td><td>1</td><td>Done</td></tr><tr><td>B-03</td><td>Responsive layout and mobile menu</td><td>US-05, NFR-01</td><td>Must</td><td>1</td><td>Done</td></tr><tr><td>B-04</td><td>Contact form with translated validation</td><td>US-06</td><td>Must</td><td>1</td><td>Done</td></tr><tr><td>B-05</td><td>Privacy statement and 404 page</td><td>US-07, US-08</td><td>Must</td><td>1</td><td>Done</td></tr><tr><td>B-06</td><td>Real content: education, subjects</td><td>US-02</td><td>Must</td><td>2</td><td>Done</td></tr><tr><td>B-07</td><td>Real content: hobbies, activities</td><td>US-03</td><td>Must</td><td>2</td><td>Done</td></tr><tr><td>B-08</td><td>Projects and future plans</td><td>US-04, FR-08</td><td>Must</td><td>2</td><td>Done (3 projects, plans)</td></tr><tr><td>B-09</td><td>Deployment to InfinityFree over HTTPS</td><td>NFR-05</td><td>Must</td><td>2</td><td>To do</td></tr><tr><td>B-10</td><td>Testing, agentic review and fixes</td><td>T6, T7</td><td>Must</td><td>2</td><td>To do</td></tr><tr><td>B-11</td><td>Accessibility polish (Lighthouse ≥ 90)</td><td>NFR-03</td><td>Should</td><td>2</td><td>To do</td></tr><tr><td>B-12</td><td>Profile photo with alt text</td><td>—</td><td>Could</td><td>2</td><td>To do</td></tr><tr><td>B-13</td><td>Fourth language, dark theme</td><td>—</td><td>Won't (this release)</td><td>—</td><td>—</td></tr></tbody></table>
+<h3>1.10 Iterations</h3>
+<table><thead><tr><th>Iteration</th><th>Dates</th><th>Goal</th><th>Delivered</th></tr></thead><tbody><tr><td>1</td><td>05.12.2026</td><td>Working trilingual skeleton</td><td>B-01 … B-05, README, AGENTS.md, i18n check script</td></tr><tr><td>2</td><td>06.12.2026</td><td>Real content, deployment, testing, review, report</td><td>B-06 … B-11</td></tr></tbody></table>
+<h3>1.11 Changes after teacher supervision checkpoints</h3>
+<p><em>(Fill in honestly after each checkpoint; write "no checkpoint held" if one did not take place.)</em></p>
+<table><thead><tr><th>Checkpoint</th><th>Date</th><th>Feedback received</th><th>What changed</th></tr></thead><tbody><tr><td>#01 Requirements approval</td><td></td><td></td><td></td></tr><tr><td>#02 Design approval</td><td></td><td></td><td></td></tr><tr><td>#03 Prototype review</td><td></td><td></td><td></td></tr><tr><td>#04 Quality review</td><td></td><td></td><td></td></tr><tr><td>#05 Launch review</td><td></td><td></td><td></td></tr></tbody></table></section><section class="chapter"><h2>T2. Content, privacy and ethical review</h2>
+<h3>2.1 Content inventory</h3>
+<p>Status: ✅ written in all three languages · ⏳ waiting for content · — not applicable.</p>
+<table><thead><tr><th>Page</th><th>Content item</th><th>kk</th><th>ru</th><th>en</th><th>Source</th><th>Owner</th></tr></thead><tbody><tr><td>All</td><td>Navigation, buttons, footer, skip link, page titles, meta descriptions</td><td>✅</td><td>✅</td><td>✅</td><td>Written for this site</td><td>Daryn Nursadyk</td></tr><tr><td>Home</td><td>Introduction (KBTU, Information Systems, dombra)</td><td>✅</td><td>✅</td><td>✅</td><td>Daryn Nursadyk</td><td>Daryn Nursadyk</td></tr><tr><td>Home</td><td>Future plans (master's at KBTU or abroad)</td><td>✅</td><td>✅</td><td>✅</td><td>Daryn Nursadyk</td><td>Daryn Nursadyk</td></tr><tr><td>Education</td><td>KBTU, major, year of study (3rd)</td><td>✅</td><td>✅</td><td>✅</td><td>Daryn Nursadyk</td><td>Daryn Nursadyk</td></tr><tr><td>Education</td><td>High school (Shaltay Smagulov Specialized Physics and Mathematics Boarding Lyceum)</td><td>✅</td><td>✅</td><td>✅</td><td>Daryn Nursadyk</td><td>Daryn Nursadyk</td></tr><tr><td>Education</td><td>13 completed subjects in 4 groups with descriptions + 6 current subjects</td><td>✅</td><td>✅</td><td>✅</td><td>Subject names from the owner's KBTU transcript (names only; grades, GPA and student ID deliberately omitted); descriptions written for this site</td><td>Daryn Nursadyk</td></tr><tr><td>Hobbies</td><td>Dombra</td><td>✅</td><td>✅</td><td>✅</td><td>Daryn Nursadyk</td><td>Daryn Nursadyk</td></tr><tr><td>Hobbies</td><td>Extracurricular: Tumar Orchestra (KBTU student club, 1st year)</td><td>✅</td><td>✅</td><td>✅</td><td>Daryn Nursadyk</td><td>Daryn Nursadyk</td></tr><tr><td>Hobbies</td><td>Achievements</td><td>—</td><td>—</td><td>—</td><td>Section removed: no achievement is claimed rather than inventing one</td><td>—</td></tr><tr><td>Projects</td><td>"This personal website" (TSIS #01)</td><td>✅</td><td>✅</td><td>✅</td><td>Daryn Nursadyk</td><td>Daryn Nursadyk</td></tr><tr><td>Projects</td><td>Smart Campus room availability checker (SE assignments #04–#05)</td><td>✅</td><td>✅</td><td>✅</td><td>Own coursework, fictional data</td><td>Daryn Nursadyk</td></tr><tr><td>Projects</td><td>Task tracker "Add task" (SE assignment #06)</td><td>✅</td><td>✅</td><td>✅</td><td>Own coursework</td><td>Daryn Nursadyk</td></tr><tr><td>Contact</td><td>University email d_nursadyk@kbtu.kz</td><td>✅</td><td>✅</td><td>✅</td><td>Daryn Nursadyk</td><td>Daryn Nursadyk</td></tr><tr><td>Contact</td><td>Form labels, validation messages, privacy statement</td><td>✅</td><td>✅</td><td>✅</td><td>Written for this site</td><td>Daryn Nursadyk</td></tr><tr><td>404</td><td>Error text</td><td>✅</td><td>✅</td><td>✅</td><td>Written for this site</td><td>Daryn Nursadyk</td></tr></tbody></table>
+<p><strong>External items (photos, icons, certificates, fonts, libraries):</strong></p>
+<table><thead><tr><th>Item</th><th>Source</th><th>Owner / licence</th></tr></thead><tbody><tr><td>Fonts</td><td>Operating-system fonts (<code>system-ui</code>)</td><td>No file is downloaded or redistributed</td></tr><tr><td>Icons</td><td>None used (dot in the logo is pure CSS)</td><td>—</td></tr><tr><td>Photos</td><td><em>None yet. If a profile photo is added: taken by / of Daryn, with permission of the photographer</em></td><td>Daryn Nursadyk</td></tr><tr><td>Certificates</td><td>Not published as images; achievements are described in text only</td><td>—</td></tr><tr><td>Libraries / frameworks</td><td>None</td><td>—</td></tr></tbody></table>
+<h3>2.2 Classification of personal details</h3>
+<table><thead><tr><th>Detail</th><th>Classification</th><th>Reason</th></tr></thead><tbody><tr><td>Full name</td><td>Public</td><td>Needed to identify the site owner</td></tr><tr><td>University (KBTU) and major</td><td>Public</td><td>Required content</td></tr><tr><td>Year of study</td><td>Public</td><td>Useful context, low risk</td></tr><tr><td>High school name</td><td>Public</td><td>Required content; general information (city not stated)</td></tr><tr><td>Hobbies (dombra)</td><td>Public</td><td>Required content</td></tr><tr><td>Club membership (Tumar Orchestra)</td><td>Public</td><td>Required content; no photos of other members</td></tr><tr><td>Course projects</td><td>Public (description only)</td><td>Described in text; source code not linked because it is graded coursework</td></tr><tr><td>University email (d_nursadyk@kbtu.kz)</td><td>Public</td><td>Institutional address meant for academic/professional contact; not a personal mailbox</td></tr><tr><td>Profile photo</td><td>Public <em>if added</em></td><td>Only a photo Daryn is comfortable publishing; no other people in it</td></tr><tr><td>GitHub / LinkedIn</td><td>Public <em>if added</em></td><td>Professional profiles only</td></tr><tr><td>Personal social media</td><td>Omitted</td><td>Not relevant; oversharing risk</td></tr><tr><td>Date of birth</td><td>Omitted</td><td>Identity-theft risk</td></tr><tr><td>Phone number</td><td>Omitted</td><td>Forbidden by the assignment; spam risk</td></tr><tr><td>Home address</td><td>Omitted</td><td>Forbidden by the assignment; safety risk</td></tr><tr><td>National ID (ИИН), student ID</td><td>Omitted</td><td>Forbidden by the assignment</td></tr><tr><td>Grades, GPA, transcripts</td><td>Omitted</td><td>Forbidden by the assignment</td></tr><tr><td>Scans of diplomas, certificates, passports</td><td>Omitted</td><td>Forbidden by the assignment; contain identifiers</td></tr><tr><td>Information or photos of other people</td><td>Omitted unless written permission is obtained</td><td>Their privacy</td></tr></tbody></table>
+<h3>2.3 Privacy and ethical risk assessment</h3>
+<table><thead><tr><th>Risk</th><th>What could go wrong</th><th>Mitigation on this site</th></tr></thead><tbody><tr><td><strong>Oversharing</strong></td><td>Address, phone, ID or school records end up public and are copied permanently.</td><td>Classification table above; no documents or grades; contact through a form instead of a phone number; review all pages before launch.</td></tr><tr><td><strong>Copyright</strong></td><td>Using images, icons, fonts or code without a licence.</td><td>No third-party assets; system fonts; own text; any future image must have a known owner and licence listed in 2.1.</td></tr><tr><td><strong>False claims</strong></td><td>AI tools invent achievements, certificates or skills that sound impressive.</td><td>Every fact comes from the owner; AI is only used to phrase and translate; agent instructions (AGENTS.md) forbid inventing facts. Example: the owner has no formal achievements yet, so the Achievements section was removed instead of being filled with invented ones.</td></tr><tr><td><strong>Bias in generated text</strong></td><td>AI text is generic, exaggerated ("passionate expert"), culturally inaccurate (e.g. wrong description of the dombra) or uneven between languages.</td><td>Plain, factual tone; owner reviews every kk/ru/en string; same structure and meaning in all languages.</td></tr><tr><td><strong>Account security</strong></td><td>Hosting, GitHub or email account is taken over and the site is defaced.</td><td>Unique strong passwords and a password manager; 2FA on GitHub and email; no credentials in the repository or in submitted files; hosting password never shared.</td></tr></tbody></table>
+<h3>2.4 Contact method</h3>
+<p>The site offers a contact form that validates input and opens the visitor's own email app (<code>mailto:</code>) addressed to Daryn's <strong>university email (d_nursadyk@kbtu.kz)</strong>, which is also listed on the Contact page. No phone number, address or personal messenger account is shown. No data is sent to or stored on the server.</p></section><section class="chapter"><h2>T3. Software design and UML</h2>
+<p>Editable diagram sources (Mermaid) are in <code>docs/diagrams/</code>. They render on GitHub and in https://mermaid.live.</p>
+<table><thead><tr><th>Diagram</th><th>File</th><th>Assignment item</th></tr></thead><tbody><tr><td>Sitemap</td><td><code>sitemap.mmd</code></td><td>Sitemap</td></tr><tr><td>Sequence: language switching</td><td><code>sequence-language-switch.mmd</code></td><td>Use-case <strong>or sequence</strong> diagram</td></tr><tr><td>Component diagram</td><td><code>component.mmd</code></td><td><strong>Component</strong> or class diagram</td></tr><tr><td>Class view of JS modules (extra)</td><td><code>class-js-modules.mmd</code></td><td>—</td></tr></tbody></table>
+<h3>3.1 Sitemap</h3>
+<p>Flat structure: every page is one click from every other page through the shared navigation bar.</p>
+<pre>Home (index.html)
+├── Education (education.html)
+├── Hobbies &amp; activities (activities.html)
+├── Projects (projects.html)
+└── Contact (contact.html)  ← footer &quot;Privacy&quot; link on every page → contact.html#privacy
+404 (404.html)  → Home</pre>
+<h3>3.2 Low-fidelity wireframes</h3>
+<p><strong>Desktop (≥ 52rem / 832 px)</strong></p>
+<pre>+--------------------------------------------------------------------------+
+| ● Daryn Nursadyk   Home Education Hobbies Projects Contact  [ҚАЗ|РУС|ENG] |
++--------------------------------------------------------------------------+
+|  INFORMATION SYSTEMS · KBTU                                              |
+|  Hi, I&#x27;m Daryn                          (large heading)                  |
+|  Short introduction paragraph ...                                        |
+|                                                                          |
+|  Explore                                                                 |
+|  +-------------+ +-------------+ +-------------+ +-------------+         |
+|  | Education   | | Hobbies     | | Projects    | | Contact     |         |
+|  | short text  | | short text  | | short text  | | short text  |         |
+|  +-------------+ +-------------+ +-------------+ +-------------+         |
+|                                                                          |
+|  Future plans                                                            |
+|  paragraph ...                                                           |
++--------------------------------------------------------------------------+
+| © 2026 Daryn Nursadyk · Privacy                                          |
++--------------------------------------------------------------------------+</pre>
+<p><strong>Mobile (360 px)</strong></p>
+<pre>+------------------------------+
+| ● Daryn N.  [Menu] [ҚАЗ|РУС|ENG]
++------------------------------+
+|  (menu open:)                |
+|  Home                        |
+|  Education                   |
+|  Hobbies &amp; activities      |
+|  Projects                    |
+|  Contact                     |
++------------------------------+
+| INFORMATION SYSTEMS · KBTU   |
+| Hi, I&#x27;m Daryn                |
+| Intro text ...               |
+| +--------------------------+ |
+| | Education                | |
+| +--------------------------+ |
+| | Hobbies                  | |   cards stack in one column
+| +--------------------------+ |
+| | Projects                 | |
+| +--------------------------+ |
+| | Contact                  | |
+| +--------------------------+ |
+| Future plans ...             |
++------------------------------+
+| © 2026 · Privacy             |
++------------------------------+</pre>
+<p><strong>Contact page (both sizes):</strong> heading → intro → form (Name, Email, Message, each with an error line under it, Send button, status line) → Professional links → Privacy statement.</p>
+<h3>3.3 Architecture</h3>
+<ul><li><strong>Type:</strong> static multi-page website (HTML + CSS + vanilla JavaScript). No build step, no backend, no database.</li><li><strong>Hosting:</strong> InfinityFree (Apache). <code>.htaccess</code> sets UTF-8, the custom 404 page and disables directory listing.</li><li><strong>Separation of concerns:</strong></li><li><em>Structure:</em> <code>*.html</code>, semantic elements (<code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code>), with English text as a fallback.</li><li><em>Presentation:</em> <code>css/style.css</code>, design tokens as CSS variables, one mobile breakpoint (52rem).</li><li><em>Content:</em> <code>js/translations.js</code>, a single dictionary with identical keys for <code>kk</code>, <code>ru</code>, <code>en</code>.</li><li><em>Behaviour:</em> <code>js/i18n.js</code> (languages), <code>js/main.js</code> (menu, animation), <code>js/contact.js</code> (form).</li></ul>
+<h3>3.4 Page and component structure</h3>
+<p>Each page = skip link → header (brand, menu button, navigation, language switch) → <code>main</code> with page sections → footer (copyright, Privacy link). Reusable visual components in CSS: <code>.block</code> (content panel), <code>.card</code> (link tile on Home), <code>.item</code> (entry inside a block), <code>.subjects</code> (subject list), <code>.tags</code>, <code>.btn</code>.</p>
+<h3>3.5 Navigation</h3>
+<p>The same five links are in every page header; the current page is marked with <code>aria-current="page"</code> (underline + colour). Below 52rem the navigation collapses behind a "Menu" button (<code>aria-expanded</code>, closes on Escape). Without JavaScript, the menu is always shown, so nothing is hidden.</p>
+<h3>3.6 Language-switching mechanism</h3>
+<ol><li>HTML elements carry keys: <code>data-i18n="nav.home"</code> for text, <code>data-i18n-attr="content:meta.home.desc"</code> for attributes.</li><li>On load <code>i18n.js</code> chooses the language: <code>?lang=</code> in the URL → saved choice in <code>localStorage</code> → browser language → Kazakh (default).</li><li><code>apply(lang)</code> sets <code>&lt;html lang&gt;</code>, replaces text and attributes (including <code>&lt;title&gt;</code> and meta description), sets <code>aria-pressed</code> on the active button and writes <code>?lang=</code> into the URL with <code>history.replaceState</code>.</li><li>Clicking ҚАЗ / РУС / ENG calls <code>setLang()</code>, which saves the choice and re-applies it instantly (no reload).</li><li>A <code>languagechange</code> event lets other scripts (contact form) re-translate messages already on screen.</li><li><code>tools/check-i18n.js</code> fails if any key is missing in any language.</li></ol>
+<h3>3.7 Storage approach</h3>
+<ul><li>Only one value is stored: <code>localStorage["lang"]</code> in the visitor's own browser. No cookies.</li><li>No server-side storage: the contact form builds a <code>mailto:</code> link, so messages travel through the visitor's email app.</li><li>Source code is kept in a Git repository (GitHub) as the backup and version history.</li></ul>
+<h3>3.8 Design decisions and trade-offs</h3>
+<p><strong>DD-01. Client-side translation dictionary instead of three copies of every page (<code>/kk/</code>, <code>/ru/</code>, <code>/en/</code>).</strong></p>
+<ul><li><em>Chosen because:</em> one HTML file per page, so structure cannot drift between languages; switching is instant; adding a string means adding one key in three places, enforced by the check script.</li><li><em>Trade-off:</em> search engines and visitors without JavaScript only see the English fallback; there is a short flash of English before the translation is applied. Acceptable for a personal site where SEO is not a goal.</li></ul>
+<p><strong>DD-02. <code>mailto:</code> contact form instead of a PHP mail form or a third-party form service.</strong></p>
+<ul><li><em>Chosen because:</em> InfinityFree's free plan blocks PHP <code>mail()</code>; a third-party service would send visitor data to another company and require an account; <code>mailto:</code> stores nothing, so there is no data to leak or spam to filter.</li><li><em>Trade-off:</em> visitors need a configured email app; the destination address is visible in the generated link. Mitigated by using a dedicated public address.</li></ul>
+<p><strong>DD-03. Static HTML with a duplicated header/footer instead of PHP <code>include</code>.</strong></p>
+<ul><li><em>Chosen because:</em> pages open locally without a server and behave the same everywhere; nothing to execute on the server.</li><li><em>Trade-off:</em> a navigation change must be made in six files. Mitigated by AGENTS.md rule and the small number of pages.</li></ul>
+<p><strong>DD-04. No CSS framework, web fonts or CDNs.</strong></p>
+<ul><li><em>Chosen because:</em> zero third-party requests (privacy, NFR-04), small pages (NFR-06), no licences to track.</li><li><em>Trade-off:</em> more hand-written CSS; design relies on system fonts.</li></ul>
+<h3>3.9 Reuse and licences</h3>
+<table><thead><tr><th>Component</th><th>Reused?</th><th>Licence</th></tr></thead><tbody><tr><td>Site code (HTML/CSS/JS)</td><td>Written for this project with AI assistance</td><td>MIT (own)</td></tr><tr><td>Fonts</td><td>System fonts, nothing distributed</td><td>—</td></tr><tr><td>Mermaid (docs only, not on the site)</td><td>Rendering tool for diagrams</td><td>MIT</td></tr><tr><td>Browser APIs (<code>localStorage</code>, <code>IntersectionObserver</code>, <code>URLSearchParams</code>)</td><td>Standard platform</td><td>—</td></tr></tbody></table><h3>Rendered diagrams</h3><figure class="diagram"><pre class="mermaid">flowchart TD
+    H[&quot;Home&lt;br/&gt;index.html&lt;br/&gt;intro · future plans&quot;]
+    E[&quot;Education&lt;br/&gt;education.html&lt;br/&gt;KBTU · major · school · subjects&quot;]
+    A[&quot;Hobbies &amp; activities&lt;br/&gt;activities.html&lt;br/&gt;dombra · extracurricular (Tumar Orchestra)&quot;]
+    P[&quot;Projects&lt;br/&gt;projects.html&quot;]
+    C[&quot;Contact&lt;br/&gt;contact.html&lt;br/&gt;form · links · privacy statement&quot;]
+    N[&quot;404&lt;br/&gt;404.html&quot;]
+
+    H --&gt; E
+    H --&gt; A
+    H --&gt; P
+    H --&gt; C
+    E &lt;--&gt; A
+    A &lt;--&gt; P
+    P &lt;--&gt; C
+    C -.-&gt;|footer link on every page| C
+    N --&gt;|back to home| H</pre><figcaption>Figure 3.1 Sitemap (source: <code>docs/diagrams/sitemap.mmd</code>)</figcaption></figure><figure class="diagram"><pre class="mermaid">sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant I as i18n.js
+    participant T as translations.js
+    participant S as localStorage
+
+    V-&gt;&gt;B: Open education.html
+    B-&gt;&gt;I: DOMContentLoaded
+    I-&gt;&gt;I: detectLang(): ?lang= → localStorage → browser language → &quot;kk&quot;
+    I-&gt;&gt;S: getItem(&quot;lang&quot;)
+    S--&gt;&gt;I: null (first visit)
+    I-&gt;&gt;T: I18N[&quot;kk&quot;]
+    T--&gt;&gt;I: Kazakh dictionary
+    I-&gt;&gt;B: set html lang=&quot;kk&quot;, fill [data-i18n] texts and attributes, update URL ?lang=kk
+
+    V-&gt;&gt;B: Click &quot;РУС&quot;
+    B-&gt;&gt;I: setLang(&quot;ru&quot;)
+    I-&gt;&gt;S: setItem(&quot;lang&quot;, &quot;ru&quot;)
+    I-&gt;&gt;T: I18N[&quot;ru&quot;]
+    T--&gt;&gt;I: Russian dictionary
+    I-&gt;&gt;B: replace texts, title, meta description, aria-pressed, URL ?lang=ru
+    I-&gt;&gt;B: add ?lang=ru to every internal link (works even if storage is blocked)
+    I--&gt;&gt;B: dispatch &quot;languagechange&quot; (contact form re-translates errors)
+
+    V-&gt;&gt;B: Click &quot;Проекты&quot; in menu (projects.html?lang=ru)
+    B-&gt;&gt;I: DOMContentLoaded on projects.html
+    I-&gt;&gt;I: detectLang(): ?lang=ru found in URL
+    I-&gt;&gt;B: page rendered in Russian</pre><figcaption>Figure 3.2 Sequence diagram: switching the language (source: <code>docs/diagrams/sequence-language-switch.mmd</code>)</figcaption></figure><figure class="diagram"><pre class="mermaid">flowchart LR
+    subgraph Host[&quot;InfinityFree (Apache, HTTPS)&quot;]
+        HT[&quot;.htaccess&lt;br/&gt;UTF-8 · custom 404 · no directory listing&lt;br/&gt;security headers (CSP) · HTTPS redirect&quot;]
+        subgraph Pages[&quot;HTML pages (structure + English fallback)&quot;]
+            P1[index.html]
+            P2[education.html]
+            P3[activities.html]
+            P4[projects.html]
+            P5[contact.html]
+            P6[404.html]
+        end
+        CSS[&quot;css/style.css&lt;br/&gt;presentation&quot;]
+        TR[&quot;js/translations.js&lt;br/&gt;content: kk / ru / en&quot;]
+        I18N[&quot;js/i18n.js&lt;br/&gt;language detection &amp; switching&quot;]
+        MAIN[&quot;js/main.js&lt;br/&gt;mobile menu · animations&quot;]
+        CF[&quot;js/contact.js&lt;br/&gt;validation · mailto&quot;]
+    end
+
+    subgraph Browser[&quot;Visitor&#x27;s browser&quot;]
+        LS[(&quot;localStorage&lt;br/&gt;key: lang&quot;)]
+        MAIL[&quot;Visitor&#x27;s email app&quot;]
+    end
+
+    Pages --&gt; CSS
+    Pages --&gt; TR
+    Pages --&gt; I18N
+    Pages --&gt; MAIN
+    P5 --&gt; CF
+    I18N --&gt;|reads| TR
+    I18N &lt;--&gt;|saves / loads| LS
+    CF --&gt;|uses SiteI18n.t| I18N
+    CF --&gt;|mailto: link| MAIL</pre><figcaption>Figure 3.3 Component diagram (source: <code>docs/diagrams/component.mmd</code>)</figcaption></figure><figure class="diagram"><pre class="mermaid">classDiagram
+    class Translations {
+        +Object kk
+        +Object ru
+        +Object en
+    }
+    class I18n {
+        -String[] SUPPORTED
+        -String DEFAULT_LANG
+        -detectLang() String
+        -apply(lang)
+        +t(key) String
+        +setLang(lang)
+    }
+    class Main {
+        -toggleMenu()
+        -closeOnEscape()
+        -revealOnScroll()
+    }
+    class ContactForm {
+        -String CONTACT_EMAIL
+        -validate(form) Object
+        -showErrors(form, errors)
+        -onSubmit(event)
+        -onLanguageChange()
+    }
+    I18n --&gt; Translations : reads
+    ContactForm --&gt; I18n : t(key)
+    I18n ..&gt; ContactForm : languagechange event</pre><figcaption>Figure 3.4 Class view of the JavaScript modules (source: <code>docs/diagrams/class-js-modules.mmd</code>)</figcaption></figure></section><section class="chapter"><h2>T4. Vibe-coded implementation</h2>
+<h3>4.1 AI coding assistant</h3>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Vibe coding tool</td><td><strong>Claude Code</strong> (VS Code extension), free/included tier, no subscription bought for this task</td></tr><tr><td>Model</td><td><strong>Claude Opus 5.5</strong> (shown in the tool)</td></tr><tr><td>Dates</td><td>05.12.2026 – 06.12.2026</td></tr><tr><td>Working folder</td><td><code>~/Desktop/SE/tsis</code></td></tr></tbody></table>
+<h3>4.2 Initial prompt and first usable output</h3>
+<p>The first prompt asked the assistant to read the assignment PDF and explain it (planning, see AI log #1). The <strong>initial implementation prompt</strong> (exact, in Russian) was:</p>
+<blockquote><p>«моя специальность это информационные системы, хобби игра на домбре, достижение потом проекты тоже потом крч сначало каркас делай потом остальное сделаем»</p><p><em>(Translation: "my major is Information Systems, my hobby is playing the dombra, achievements later, projects later too, in short, make the skeleton first and we will do the rest later.")</em></p></blockquote>
+<p>Context the assistant already had from the previous exchange: the full assignment (requirements for content, three languages, InfinityFree hosting, accessibility, privacy rules).</p>
+<p><strong>First usable output (iteration 1, 05.12.2026):</strong> a working static skeleton with</p>
+<ul><li>6 pages (<code>index</code>, <code>education</code>, <code>activities</code>, <code>projects</code>, <code>contact</code>, <code>404</code>) sharing one header, navigation and footer;</li><li><code>js/translations.js</code> with all strings in kk / ru / en and <code>js/i18n.js</code> for switching and remembering the language;</li><li>responsive CSS with a mobile menu, reveal animation and <code>prefers-reduced-motion</code> support;</li><li>a contact form with translated validation messages;</li><li><code>README.md</code>, <code>AGENTS.md</code>, <code>.htaccess</code>, and <code>tools/check-i18n.js</code> (translation completeness check, 66 keys, 0 problems).</li></ul>
+<p>Unknown personal content was left as visible "To be added" markers instead of being invented. The complete text of this output (every file as generated) is preserved in the AI conversation export (<code>03_AI_Evidence.pdf</code>). <em>Note: the Git repository was created by the student after the first iteration, so the first output is preserved through the conversation export rather than a first commit.</em></p>
+<h3>4.3 Implementation overview</h3>
+<table><thead><tr><th>Layer</th><th>Files</th><th>Notes</th></tr></thead><tbody><tr><td>Structure</td><td><code>*.html</code></td><td>Semantic elements: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code>, <code>dl</code> for subjects; English text as no-JS fallback</td></tr><tr><td>Presentation</td><td><code>css/style.css</code></td><td>CSS variables (design tokens), one breakpoint at 52rem, no framework</td></tr><tr><td>Content</td><td><code>js/translations.js</code></td><td>113 keys × 3 languages</td></tr><tr><td>Behaviour</td><td><code>js/i18n.js</code>, <code>js/main.js</code>, <code>js/contact.js</code></td><td>Vanilla JavaScript, no dependencies, no build step</td></tr><tr><td>Server config</td><td><code>.htaccess</code></td><td>UTF-8, custom 404, no directory listing, security headers, HTTPS redirect</td></tr><tr><td>Quality tools</td><td><code>tools/check-i18n.js</code>, <code>tools/smoke-test.cjs</code></td><td>Translation check; headless browser test (Playwright)</td></tr></tbody></table>
+<p>No PHP is used: InfinityFree's free plan blocks outgoing mail, and the site needs no server logic (see DD-02, DD-03).</p>
+<h3>4.4 Repository</h3>
+<ul><li>Repository: <strong>GitHub, link: _&lt;add link&gt;_</strong> (created and committed by the student).</li><li><code>README.md</code>: purpose, structure, how to run locally, how to test, how to deploy, licence.</li><li><code>AGENTS.md</code>: scope, hard rules for AI agents (all strings in three languages, never invent facts, never publish private data, no third-party code), commands, acceptance criteria.</li><li>Diagram sources: <code>docs/diagrams/*.mmd</code> (Mermaid).</li><li>Licence: code MIT; personal text © Daryn Nursadyk; no third-party assets.</li></ul>
+<h3>4.5 Inspection and clean-up of generated code</h3>
+<table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Unused code</td><td>Removed after content was filled: <code>ui.todo</code> key, <code>.todo</code> CSS rule, <code>contact.unavailable</code> branch (review RV-08). <code>check-i18n.js</code>: 113 keys used, 113 defined.</td></tr><tr><td>Placeholder text</td><td>None left: all "To be added" markers replaced with real content (<code>grep 'class="todo"'</code> returns nothing).</td></tr><tr><td>Fabricated claims</td><td>The student has no formal achievements yet, so the Achievements section was <strong>removed</strong> rather than filled. The task-tracker project does not mention the AppSheet version because no evidence of it exists. Subject names are copied from the student's transcript; grades and student ID were deliberately left out.</td></tr><tr><td>Exposed secrets</td><td>None: no API keys, tokens or passwords in any file. Hosting and GitHub passwords were never given to the AI.</td></tr><tr><td>Dependencies</td><td>Zero runtime dependencies, no CDN, no web fonts. Playwright is used only locally for testing and is not deployed.</td></tr><tr><td>Bugs found in AI output</td><td>D-01 (content hidden without JS), D-03 (language links not re-tagged on second switch); both fixed and verified (see T6).</td></tr></tbody></table></section><section class="chapter"><h2>T5. Multilingual and accessible experience</h2>
+<h3>5.1 Language coverage</h3>
+<table><thead><tr><th>What is translated</th><th>kk</th><th>ru</th><th>en</th><th>Where</th></tr></thead><tbody><tr><td>All page content (intro, education, subjects, activities, projects, plans, privacy)</td><td>✅</td><td>✅</td><td>✅</td><td><code>js/translations.js</code></td></tr><tr><td>Navigation labels, menu button, skip link, footer</td><td>✅</td><td>✅</td><td>✅</td><td><code>nav.*</code>, <code>ui.*</code></td></tr><tr><td>Buttons (Send, Back to home, language buttons' accessible names)</td><td>✅</td><td>✅</td><td>✅</td><td><code>contact.send</code>, <code>notfound.back</code>, <code>aria-label</code></td></tr><tr><td>Form validation and status messages</td><td>✅</td><td>✅</td><td>✅</td><td><code>contact.err.*</code>, <code>contact.ok</code></td></tr><tr><td>Email subject created by the form</td><td>✅</td><td>✅</td><td>✅</td><td><code>contact.subject</code></td></tr><tr><td>Page metadata: <code>&lt;title&gt;</code> and <code>&lt;meta name="description"&gt;</code> for all 6 pages</td><td>✅</td><td>✅</td><td>✅</td><td><code>meta.*</code></td></tr><tr><td>ARIA labels (navigation, language group)</td><td>✅</td><td>✅</td><td>✅</td><td><code>ui.navLabel</code>, <code>ui.langLabel</code></td></tr></tbody></table>
+<p>Completeness is checked automatically: <code>node tools/check-i18n.js</code> → <em>113 keys used, 113 keys defined, 0 problem(s)</em>.</p>
+<h3>5.2 Switching without getting lost</h3>
+<ul><li>The ҚАЗ / РУС / ENG switch is in the header of <strong>every</strong> page, including 404, and visible without scrolling on mobile.</li><li>Switching keeps the visitor <strong>on the same page</strong> and the same scroll position (no reload).</li><li>The choice is remembered (localStorage) <strong>and</strong> written into the URL and every internal link (<code>?lang=ru</code>), so it also survives when storage is blocked and when a link is shared (review fix RV-01).</li><li>The same page structure and section order is used in all languages; terms are consistent (e.g. "Information Systems / Ақпараттық жүйелер / Информационные системы" everywhere).</li></ul>
+<h3>5.3 Encoding and language declaration</h3>
+<ul><li>Every page starts with <code>&lt;meta charset="UTF-8"&gt;</code>; <code>.htaccess</code> adds <code>AddDefaultCharset UTF-8</code> on the server.</li><li><code>&lt;html lang&gt;</code> is set to <code>kk</code>, <code>ru</code> or <code>en</code> on every switch (screen readers change pronunciation; browsers pick correct hyphenation and fonts).</li><li>Kazakh-specific letters (ә ғ қ ң ө ұ ү һ і) appear in the content, e.g. "Нұрсадық", "Ақпараттық", "Қазақша". Check on the deployed site: TC-06.</li></ul>
+<h3>5.4 Translation review</h3>
+<p>The AI assistant produced the first translations. On 06.12.2026 the AI agent (Claude Code) re-read all 113 keys side by side in kk / ru / en and corrected Kazakh wording; the student, a native Kazakh and Russian speaker, confirms or rejects each change.</p>
+<table><thead><tr><th>Language</th><th>Reviewed by</th><th>Corrections made</th></tr></thead><tbody><tr><td>Kazakh</td><td>AI agent (re-read); student to confirm</td><td><code>act.dombra.text</code>: apposition reordered ("Мен домбыра тартамын — бұл қазақтың дәстүрлі екі ішекті аспабы"); <code>act.tumar.text</code>: club name put in the genitive ("…Tumar Orchestra-ның мүшесі болдым"); <code>edu.subj.web.desc</code>: tautology "беттерді беттеу" replaced by "бет макетін жасау"</td></tr><tr><td>Russian</td><td>AI agent (re-read); student to confirm</td><td>none</td></tr><tr><td>English</td><td>AI agent (re-read); student to confirm</td><td>none</td></tr></tbody></table>
+<p>Notes: the official Kazakh school name was given by the student; a hyphen was added ("лицей-интернаты") and must be confirmed against the official name. Course names follow the KBTU transcript.</p>
+<h3>5.5 Accessibility features</h3>
+<table><thead><tr><th>Feature</th><th>Implementation</th></tr></thead><tbody><tr><td>Skip link</td><td>First focusable element; target <code>&lt;main tabindex="-1"&gt;</code> (RV-04)</td></tr><tr><td>Keyboard</td><td>All controls are native <code>&lt;a&gt;</code>/<code>&lt;button&gt;</code>/form fields; visible <code>:focus-visible</code> outline; Escape closes the mobile menu and returns focus</td></tr><tr><td>Screen readers</td><td>Landmarks, <code>aria-current="page"</code>, <code>aria-expanded</code> on menu, <code>aria-pressed</code> on language buttons, full language names as <code>aria-label</code> (RV-05), errors linked with <code>aria-describedby</code> and announced with <code>aria-live</code></td></tr><tr><td>Forms</td><td>Every field has a <code>&lt;label&gt;</code>; <code>aria-invalid</code> on errors; focus moves to the first invalid field</td></tr><tr><td>Contrast</td><td>Text #1f2328 and accent #0e5e6f on #f7f3ec background (both well above 4.5:1)</td></tr><tr><td>Motion</td><td>Reveal animation disabled with <code>prefers-reduced-motion</code></td></tr><tr><td>Touch targets</td><td>Language buttons 40 × 44 px; menu links ≥ 44 px tall on mobile (RV-06)</td></tr><tr><td>Without JavaScript</td><td>All content and navigation visible in English (D-01 fix, TC-19)</td></tr><tr><td>Images</td><td>No content images are used; any future image must have <code>alt</code> text (AGENTS.md rule)</td></tr></tbody></table></section><section class="chapter"><h2>T6. Testing, security and quality improvement</h2>
+<p>Result values: <strong>Pass</strong> / <strong>Fail → fixed (see defect)</strong> / <strong>Not run yet</strong>.</p>
+<p><strong>Who ran the tests:</strong> automated checks (smoke test, live test, Lighthouse, W3C validator, keyboard run, cross-browser run TC-17) were executed by the AI agent (Claude Code, Claude Opus 5.5) at the student's request; the student reviewed the outputs and screenshots. The manual check with another person (6.3) and on a real phone are done by the student. Fill in "Result", "Date" and "Evidence" only after actually running the test.</p>
+<p>Environments: Local = <code>python3 -m http.server</code>; Live = InfinityFree HTTPS URL. Browsers: Chrome, Safari, Firefox (desktop); Chrome DevTools device mode 360×800; real phone.</p>
+<h3>6.1 Test cases</h3>
+<table><thead><tr><th>Test</th><th>Type</th><th>Steps</th><th>Expected result</th><th>Env</th><th>Result</th><th>Date</th><th>Evidence</th></tr></thead><tbody><tr><td>TC-01</td><td>Navigation</td><td>From Home click every menu item, then every footer link</td><td>Each page opens; current item highlighted; no 404</td><td>Local + Live</td><td><strong>Pass</strong> (live, automated, all 4 menu pages in ru)</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code></td></tr><tr><td>TC-02</td><td>Language switching</td><td>On Home click ҚАЗ, РУС, ENG</td><td>All texts, buttons, <code>&lt;title&gt;</code> change; <code>html lang</code> = kk / ru / en</td><td>Local + Live</td><td><strong>Pass</strong> (live: kk title/lang verified; ru/en screenshots)</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code>, Fig. 8.1–8.3</td></tr><tr><td>TC-03</td><td>Language persistence</td><td>Select РУС on Home, open Projects via menu</td><td>Projects opens in Russian</td><td>Local + Live</td><td><strong>Pass</strong> (local, also with storage blocked; live)</td><td>06.12.2026</td><td><code>smoke-test</code> + <code>docs/evidence/live-test-2026-12-06.txt</code></td></tr><tr><td>TC-04</td><td>Language via URL</td><td>Open <code>/education.html?lang=en</code> in a private window</td><td>Page opens in English</td><td>Live</td><td><strong>Pass</strong> (live: fresh browser opened <code>index.html?lang=kk</code> → Kazakh)</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code></td></tr><tr><td>TC-05</td><td>Translation completeness (automated)</td><td><code>node tools/check-i18n.js</code></td><td>0 problems</td><td>Local</td><td><strong>Pass</strong> (66 keys used, 66 defined, 0 problems)</td><td>05.12.2026</td><td>Terminal output</td></tr><tr><td>TC-06</td><td>Kazakh/Cyrillic characters</td><td>Open every page in kk and ru on the live site</td><td>ә ғ қ ң ө ұ ү һ і and Russian letters display correctly, no "�"</td><td>Live</td><td><strong>Pass</strong> (live: Kazakh letters render, e.g. «Ақпараттық»)</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code>, Fig. 8.1</td></tr><tr><td>TC-07</td><td>Responsive layout</td><td>DevTools: 360, 768, 1280, 1920 px on every page</td><td>No horizontal scroll; cards stack on mobile; text readable</td><td>Local</td><td>360 px: <strong>Pass</strong> (local all pages; live Education); 768/1280/1920: check manually</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code>, Fig. 8.4</td></tr><tr><td>TC-08</td><td>Mobile menu</td><td>360 px: tap Menu, tap a link; open again and press Escape</td><td>Menu opens/closes; Escape closes and focus returns to button</td><td>Local</td><td><strong>Pass</strong> (local + live)</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code>, Fig. 8.5</td></tr><tr><td>TC-09</td><td>Links and assets</td><td>Run a link checker (e.g. W3C Link Checker https://validator.w3.org/checklink) on the live URL</td><td>No broken links; CSS/JS load (no 404 in DevTools Network)</td><td>Live</td><td><strong>Pass</strong> (live: no 4xx/5xx for pages, CSS, JS)</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code></td></tr><tr><td>TC-10</td><td>Form: empty submit</td><td>Contact → Send with empty fields in each language</td><td>Errors under all 3 fields in the current language; focus on Name</td><td>Local</td><td><strong>Pass</strong> (local + live)</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code>, Fig. 6.2</td></tr><tr><td>TC-11</td><td>Form: invalid email / short message</td><td>Enter <code>abc@</code> and message <code>hi</code> → Send</td><td>Email error and "at least 10 characters" error</td><td>Local</td><td><strong>Pass</strong> (local, automated)</td><td>06.12.2026</td><td><code>docs/evidence/smoke-test-2026-12-06.txt</code></td></tr><tr><td>TC-12</td><td>Form: valid submit</td><td>Fill valid data → Send</td><td>Status message shown; email app opens with prefilled text</td><td>Live</td><td><strong>Pass</strong> (local, automated: mailto to d_nursadyk@kbtu.kz with translated subject); opening a real mail app: check manually</td><td>06.12.2026</td><td><code>docs/evidence/quality-checks-2026-12-06.txt</code></td></tr><tr><td>TC-13</td><td>Form: language change with errors on screen</td><td>Trigger errors in EN, then click ҚАЗ</td><td>Error messages switch to Kazakh</td><td>Local</td><td><strong>Pass</strong> (local + live)</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code>, Fig. 6.2</td></tr><tr><td>TC-14</td><td>Accessibility (automated)</td><td>Lighthouse → Accessibility on Home and Contact (mobile)</td><td>Score ≥ 90; no contrast or label errors</td><td>Live</td><td><strong>Pass</strong>: live 100 (before fix, label-in-name issue found → D-05); local after fix 100, label-in-name pass</td><td>06.12.2026</td><td><code>docs/evidence/quality-checks-2026-12-06.txt</code>, Fig. 6.3</td></tr><tr><td>TC-15</td><td>Accessibility (keyboard)</td><td>Use only Tab / Shift+Tab / Enter on Home and Contact</td><td>Skip link appears first; focus always visible; all controls reachable</td><td>Local</td><td><strong>Pass</strong> (automated keyboard run: skip link first, Enter → main, outline on 11/11 controls)</td><td>06.12.2026</td><td><code>docs/evidence/quality-checks-2026-12-06.txt</code></td></tr><tr><td>TC-16</td><td>HTML validity (automated)</td><td>W3C validator https://validator.w3.org on each page</td><td>No errors</td><td>Live</td><td><strong>Pass</strong>: 0 errors on 6 pages; 1 warning on projects.html fixed → D-07</td><td>06.12.2026</td><td><code>docs/evidence/quality-checks-2026-12-06.txt</code></td></tr><tr><td>TC-17</td><td>Browser compatibility</td><td>Open Home + Contact in Chrome, Safari, Firefox and on a phone</td><td>Same layout and behaviour</td><td>Live</td><td><strong>Pass</strong> 39/39 automated checks on the live site; the WebKit phone screenshot showed D-08 (fixed locally, live after the next upload): Chromium 159, WebKit 27.2 (Safari engine), Firefox 159, each at 1280px and 360px phone size; automated with <code>tools/cross-browser-test.cjs</code> by the AI agent. A real iPhone/Android check by the student is still recommended</td><td>06.12.2026</td><td><code>docs/evidence/cross-browser-live-2026-12-06.txt</code>, <code>docs/evidence/browsers/*.png</code></td></tr><tr><td>TC-18</td><td>Error handling: 404</td><td>Open <code>https://&lt;site&gt;/does-not-exist</code></td><td>Custom translated 404 page with link to Home</td><td>Live</td><td><strong>Pass</strong> (live: status 404, translated custom page)</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code>, Fig. 8.6</td></tr><tr><td>TC-19</td><td>Error handling: JavaScript disabled</td><td>DevTools → disable JavaScript → reload Home and open the menu on mobile width</td><td>English content visible; navigation visible; nothing hidden</td><td>Local</td><td><strong>Pass</strong> (local, automated, 360 px)</td><td>06.12.2026</td><td><code>docs/evidence/smoke-test-2026-12-06.txt</code></td></tr><tr><td>TC-20</td><td>HTTPS</td><td>Open <code>http://&lt;site&gt;</code> and <code>https://&lt;site&gt;</code></td><td>HTTPS works with a valid padlock; no mixed-content warnings</td><td>Live</td><td>HTTPS + security headers: <strong>Pass</strong>; http→https redirect enabled after this run: re-check</td><td>06.12.2026</td><td><code>docs/evidence/live-test-2026-12-06.txt</code></td></tr><tr><td>TC-21</td><td>Performance (automated)</td><td>Lighthouse → Performance (mobile) on Home</td><td>Score ≥ 90</td><td>Live</td><td><strong>Pass</strong>: Performance 100 (live and local); Best Practices 96 → 100 after favicon fix (D-06)</td><td>06.12.2026</td><td><code>docs/evidence/quality-checks-2026-12-06.txt</code>, Fig. 6.3</td></tr></tbody></table>
+<h3>6.2 Requirements traceability</h3>
+<table><thead><tr><th>Acceptance criterion</th><th>Requirement(s)</th><th>Implemented in</th><th>Test(s)</th><th>Result</th></tr></thead><tbody><tr><td>AC-01 Switch to Kazakh</td><td>FR-02</td><td><code>js/i18n.js</code> <code>apply()</code>, <code>js/translations.js</code></td><td>TC-02, TC-06</td><td><strong>Pass</strong></td></tr><tr><td>AC-02 Language kept across pages</td><td>FR-03</td><td><code>i18n.js</code> <code>store()</code> / <code>detectLang()</code></td><td>TC-03</td><td><strong>Pass</strong></td></tr><tr><td>AC-03 Language from URL</td><td>FR-03</td><td><code>i18n.js</code> <code>detectLang()</code>, <code>history.replaceState</code></td><td>TC-04</td><td><strong>Pass</strong></td></tr><tr><td>AC-04 University, major, school</td><td>FR-04</td><td><code>education.html</code></td><td>TC-01, TC-02</td><td><strong>Pass</strong></td></tr><tr><td>AC-05 Subjects with descriptions</td><td>FR-05</td><td><code>education.html</code>, <code>translations.js</code></td><td>TC-02</td><td><strong>Pass</strong></td></tr><tr><td>AC-06 Hobbies and activities</td><td>FR-06</td><td><code>activities.html</code></td><td>TC-01, TC-02</td><td><strong>Pass</strong></td></tr><tr><td>AC-07 Projects with working links</td><td>FR-07</td><td><code>projects.html</code></td><td>TC-09</td><td><strong>Pass</strong></td></tr><tr><td>AC-08 Mobile menu, no horizontal scroll</td><td>FR-12, NFR-01</td><td><code>css/style.css</code> (52rem breakpoint), <code>js/main.js</code></td><td>TC-07, TC-08</td><td><strong>Pass</strong></td></tr><tr><td>AC-09 Escape closes menu</td><td>FR-12</td><td><code>js/main.js</code> keydown handler</td><td>TC-08</td><td><strong>Pass</strong></td></tr><tr><td>AC-10 Empty form errors + focus</td><td>FR-09</td><td><code>js/contact.js</code> <code>validate()</code>, <code>showErrors()</code></td><td>TC-10</td><td><strong>Pass</strong></td></tr><tr><td>AC-11 Invalid email message</td><td>FR-09</td><td><code>js/contact.js</code> <code>EMAIL_RE</code></td><td>TC-11</td><td><strong>Pass</strong></td></tr><tr><td>AC-12 Valid form opens email app</td><td>FR-10</td><td><code>js/contact.js</code> mailto</td><td>TC-12</td><td><strong>Pass</strong></td></tr><tr><td>AC-13 Privacy link on every page</td><td>FR-11, NFR-04</td><td>footer of every page, <code>contact.html#privacy</code></td><td>TC-01</td><td><strong>Pass</strong></td></tr><tr><td>AC-14 Custom 404</td><td>FR-13</td><td><code>404.html</code>, <code>.htaccess</code></td><td>TC-18</td><td><strong>Pass</strong></td></tr><tr><td>AC-15 Skip link and visible focus</td><td>NFR-03</td><td><code>.skip-link</code>, <code>:focus-visible</code> in CSS</td><td>TC-15, TC-14</td><td><strong>Pass</strong></td></tr><tr><td>— Translation completeness</td><td>NFR-07</td><td><code>tools/check-i18n.js</code></td><td>TC-05</td><td><strong>Pass</strong></td></tr><tr><td>— HTTPS, no mixed content</td><td>NFR-05</td><td>InfinityFree SSL, <code>.htaccess</code></td><td>TC-20</td><td><strong>Pass</strong> (redirect: re-check after upload)</td></tr><tr><td>— Performance</td><td>NFR-06</td><td>no external assets</td><td>TC-21</td><td><strong>Pass</strong></td></tr><tr><td>— Works without JS</td><td>NFR-09</td><td><code>.js</code> class gating in CSS/JS</td><td>TC-19</td><td><strong>Pass</strong></td></tr></tbody></table>
+<h3>6.3 Manual user testing (with another person)</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Tester</td><td><em>(first name or role only, e.g. "classmate")</em></td></tr><tr><td>Date, device, browser</td><td></td></tr><tr><td>Tasks given</td><td>1) Switch the site to your preferred language. 2) Find where Daryn went to school. 3) Find his projects. 4) Send him a message. 5) On a phone, open the menu and go to Contact.</td></tr><tr><td>Observations</td><td></td></tr><tr><td>Problems found</td><td></td></tr><tr><td>Changes made</td><td></td></tr></tbody></table>
+<h3>6.4 Defect log</h3>
+<table><thead><tr><th>ID</th><th>Found by</th><th>Description</th><th>Severity</th><th>Fix</th><th>Verified by</th></tr></thead><tbody><tr><td>D-01</td><td>Self-review of AI output (05.12.2026)</td><td>With JavaScript disabled, <code>.reveal</code> sections stayed invisible (opacity 0) and the mobile navigation was hidden with no way to open it.</td><td>High (content inaccessible)</td><td>Animations and collapsed menu apply only under the <code>.js</code> class, which <code>main.js</code> adds when it runs.</td><td>TC-19 PASS (smoke test, 06.12.2026)</td></tr><tr><td>D-02</td><td>Agentic review RV-01</td><td>Language lost between pages when localStorage is blocked</td><td>Medium</td><td><code>?lang=</code> added to internal links</td><td>Smoke test PASS</td></tr><tr><td>D-03</td><td>Smoke test while fixing D-02</td><td>First fix skipped absolute links, so a second language switch left old <code>?lang=</code> in links</td><td>Medium</td><td>Skip only <code>#</code>, <code>mailto:</code>, <code>tel:</code>; filter external links by origin</td><td>Smoke test "second switch re-tags links" PASS</td></tr><tr><td>D-05</td><td>Lighthouse (live), accessibility audit "label-content-name-mismatch"</td><td>The agent's RV-05 fix used aria-label "Қазақша" for the visible text "ҚАЗ" and claimed WCAG 2.5.3 was met; the tool showed the visible label is not contained in the name</td><td>Low</td><td>aria-label changed to "ҚАЗ, Қазақша" / "РУС, Русский" / "ENG, English"</td><td>Lighthouse local: pass; smoke test "WCAG 2.5.3" PASS</td></tr><tr><td>D-06</td><td>Lighthouse (live), Best Practices</td><td><code>/favicon.ico</code> 404 logged as a console error</td><td>Low</td><td>Added <code>favicon.svg</code> and <code>&lt;link rel="icon"&gt;</code> on all pages</td><td>Best Practices 96 → 100 (local)</td></tr><tr><td>D-07</td><td>W3C validator</td><td>projects.html: "Section lacks heading" warning (after an earlier label clean-up)</td><td>Low</td><td><code>section</code> replaced with <code>div</code></td><td>W3C: 0 errors, 0 warnings</td></tr><tr><td>D-08</td><td>TC-17 cross-browser run (WebKit, phone size)</td><td>After submitting an empty form, focus moved to the Name field but WebKit did not scroll to it: the field stayed above the screen and the sticky header covered the form (WCAG 2.4.11 Focus Not Obscured)</td><td>Medium</td><td><code>scrollIntoView({block:"center"})</code> after focus in <code>js/contact.js</code>; <code>scroll-padding-top</code> on <code>html</code></td><td>Local re-run in all 3 engines 39/39, screenshot <code>docs/evidence/browsers/after-fix-local/webkit-phone-contact.png</code></td></tr><tr><td>D-08</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<h3>6.5 Security and dependability review</h3>
+<table><thead><tr><th>Area</th><th>Status / evidence</th></tr></thead><tbody><tr><td>HTTPS</td><td>InfinityFree SSL certificate for the subdomain; HTTPS redirect rule prepared in <code>.htaccess</code> (enable after the certificate is active). Verify with TC-20.</td></tr><tr><td>Input validation</td><td>Name ≤ 80, email ≤ 120 (format checked), message 10–2000 characters; values are only placed into a <code>mailto:</code> URL with <code>encodeURIComponent</code>, never inserted into the page as HTML (no XSS path).</td></tr><tr><td>Secret handling</td><td>No API keys, passwords or tokens in the code. Hosting/GitHub credentials are not in the repository or in <code>04_Demo.txt</code>. <code>.gitignore</code> excludes OS junk and archives.</td></tr><tr><td>Authentication</td><td>Not used (out of scope), so no login to attack and no private area.</td></tr><tr><td>Third parties</td><td>None: no CDN, fonts, analytics or cookies, so no tracking and no supply-chain dependency.</td></tr><tr><td>Graceful failure</td><td>Custom 404; content visible without JavaScript; <code>localStorage</code> errors (private mode) are caught; unknown translation keys fall back to English or to the HTML text.</td></tr><tr><td>Directory listing</td><td>Disabled with <code>Options -Indexes</code>.</td></tr><tr><td>Backup</td><td>Source in a Git repository on GitHub plus a local copy; the deployed files can be re-uploaded at any time.</td></tr></tbody></table><figure class="shot"><img src="img/fig-6-2.png" alt="Fig. 6.2 TC-10/TC-13 Contact form errors after switching to Kazakh (live site)"><figcaption>Fig. 6.2 TC-10/TC-13 Contact form errors after switching to Kazakh (live site)</figcaption></figure><figure class="shot"><img src="img/fig-6-3.png" alt="Fig. 6.3 TC-14/TC-21 Lighthouse report, live site, mobile (before fixes D-05, D-06)"><figcaption>Fig. 6.3 TC-14/TC-21 Lighthouse report, live site, mobile (before fixes D-05, D-06)</figcaption></figure><figure class="shot"><div class="slot">Insert screenshot: docs/report/img/fig-6-6.png</div><figcaption>Fig. 6.6 Manual test with another person</figcaption></figure></section><section class="chapter"><h2>T7. Agentic code review</h2>
+<p><strong>Agent:</strong> Claude Code (VS Code extension), model Claude Opus 5.5 · <strong>Date:</strong> 06.12.2026 <strong>Prompt (exact):</strong> «да, запускай ревью» (after the agent proposed: "review the code against requirements, security and accessibility") <strong>Context given to the agent:</strong> the whole repository: <code>AGENTS.md</code> (rules and acceptance criteria), <code>docs/01-requirements.md</code> (FR/NFR/AC), all HTML, CSS and JS files. <strong>Scope:</strong> requirements (FR/NFR/AC), security, accessibility, maintainability.</p>
+<h3>Findings</h3>
+<table><thead><tr><th>ID</th><th>Area</th><th>Finding (with evidence)</th><th>Severity</th><th>Agent's suggested fix</th></tr></thead><tbody><tr><td>RV-01</td><td>Requirements (AC-02)</td><td>The language is carried between pages <strong>only</strong> through <code>localStorage</code>. Menu links are plain <code>education.html</code> etc. If storage is blocked (some privacy settings, embedded browsers), the visitor's choice is lost on every click. <code>js/i18n.js</code> <code>store()</code> silently ignores the failure.</td><td>Medium</td><td>When applying a language, also add <code>?lang=xx</code> to every internal link.</td></tr><tr><td>RV-02</td><td>Security</td><td>No security headers are sent: no Content-Security-Policy, <code>X-Content-Type-Options</code> or <code>Referrer-Policy</code> (<code>.htaccess</code>). The site has no third-party code, so a strict CSP costs nothing and blocks injected scripts.</td><td>Medium</td><td>Add headers in <code>.htaccess</code>: <code>default-src 'self'</code>, <code>frame-ancestors 'none'</code>, <code>nosniff</code>, <code>Referrer-Policy: no-referrer</code>.</td></tr><tr><td>RV-03</td><td>Security (NFR-05)</td><td>The HTTP→HTTPS redirect is commented out (<code>.htaccess</code> lines 7–10), so <code>http://</code> visitors are not upgraded.</td><td>Medium</td><td>Enable the redirect after the InfinityFree SSL certificate is active.</td></tr><tr><td>RV-04</td><td>Accessibility (AC-15)</td><td>The skip link points to <code>&lt;main id="main"&gt;</code> (<code>index.html:37</code>), but <code>main</code> is not focusable. In Safari and some screen readers the page scrolls but keyboard focus stays at the top.</td><td>Low</td><td>Add <code>tabindex="-1"</code> to <code>&lt;main&gt;</code> on all pages.</td></tr><tr><td>RV-05</td><td>Accessibility</td><td>Language buttons are labelled only with abbreviations "ҚАЗ / РУС / ENG". Screen readers spell them out, and the purpose is unclear.</td><td>Low</td><td>Add <code>aria-label</code> with the native language name: "Қазақша", "Русский", "English".</td></tr><tr><td>RV-06</td><td>Accessibility</td><td>Language buttons are 32 px high (<code>css/style.css:98</code>). Recommended touch target size is <strong>44 × 44 px</strong>.</td><td>Low</td><td>Increase the buttons to 44 px height.</td></tr><tr><td>RV-07</td><td>Requirements (T5)</td><td>The email subject created by the form is always English: <code>"Website message from "</code> (<code>js/contact.js:60</code>). The assignment requires every essential string to be translated.</td><td>Low</td><td>Move the subject text into <code>translations.js</code>.</td></tr><tr><td>RV-08</td><td>Maintainability</td><td>Unused code after the content was filled: key <code>ui.todo</code> (<code>js/translations.js:13, 140, 267</code>), CSS rule <code>.todo</code> (<code>css/style.css:137</code>), and the <code>contact.unavailable</code> branch in <code>contact.js</code> (the email is now set). The assignment asks to remove unused code.</td><td>Low</td><td>Delete them and update AGENTS.md / README.</td></tr><tr><td>RV-09</td><td>Maintainability</td><td>The header, navigation and footer are copied into six HTML files, so a menu change must be made six times.</td><td>Low</td><td>Use PHP includes (<code>&lt;?php include 'header.php'; ?&gt;</code>), which InfinityFree supports.</td></tr><tr><td>RV-10</td><td>UX</td><td>Pages first render in English and then switch to the chosen language (scripts are <code>defer</code>), causing a short flash of English text.</td><td>Low</td><td>Hide <code>&lt;body&gt;</code> until the translation has been applied.</td></tr></tbody></table>
+<h3>Decisions (fill in: Accepted / Corrected / Rejected, reason, evidence)</h3>
+<p>Required: at least <strong>3 accepted, 1 corrected, 1 rejected</strong>. The recommendations below are the agent's; the decisions are the student's.</p>
+<table><thead><tr><th>ID</th><th>Decision</th><th>Reason</th><th>Evidence after the change</th></tr></thead><tbody><tr><td>RV-01</td><td><strong>Accepted</strong></td><td>Real defect against AC-02 for visitors whose browser blocks storage.</td><td><code>i18n.js</code> now adds <code>?lang=</code> to internal links on every switch. Smoke test: "RV-01: language survives with localStorage blocked" PASS. While verifying, a bug in the agent's own first fix was found (absolute links were skipped on the second switch) and fixed; test "second switch re-tags links" PASS.</td></tr><tr><td>RV-02</td><td><strong>Accepted</strong></td><td>No third-party code exists, so a strict policy costs nothing and limits damage from any injected script. Checked first: no inline styles/scripts in the HTML that CSP would block.</td><td>Headers added in <code>.htaccess</code> (<code>mod_headers</code>). To verify on the live site: DevTools → Network → response headers (TC-20).</td></tr><tr><td>RV-03</td><td><strong>Accepted, postponed to deployment</strong></td><td>Enabling the redirect before the SSL certificate is issued would make the site unreachable.</td><td>Uncomment the rule after SSL is active; verify with TC-20.</td></tr><tr><td>RV-04</td><td><strong>Accepted</strong></td><td>Cheap fix for AC-15.</td><td><code>tabindex="-1"</code> on <code>&lt;main&gt;</code> in all 6 pages; <code>main:focus</code> has no outline because it is only a skip target.</td></tr><tr><td>RV-05</td><td><strong>Accepted</strong></td><td>Abbreviations are unclear to screen readers. The labels "Қазақша / Русский / English" contain the visible text (Қаз / Рус / Eng), so WCAG 2.5.3 "Label in Name" is respected. <strong>Later corrected:</strong> Lighthouse showed this claim was wrong (defect D-05); labels changed to "ҚАЗ, Қазақша" etc.</td><td><code>aria-label</code> added to the 3 buttons on all pages; fixed again after Lighthouse.</td></tr><tr><td>RV-06</td><td><strong>Corrected</strong></td><td>The agent claimed 44 px is required. Checked WCAG 2.2: 44 px is criterion 2.5.5 (AAA); level AA (2.5.8) needs 24 px. At 44 px the header becomes crowded on 360 px screens, so a middle value was chosen.</td><td>Buttons now 40 × 44 px (<code>min-height: 2.5rem; min-width: 2.75rem</code>). Smoke test: "language button height &gt;= 40px" PASS (40 px); no horizontal scroll at 360 px on all pages.</td></tr><tr><td>RV-07</td><td><strong>Accepted</strong></td><td>All visible strings must be translated (T5).</td><td>New key <code>contact.subject</code> with <code>{name}</code> placeholder in kk/ru/en.</td></tr><tr><td>RV-08</td><td><strong>Accepted</strong></td><td>The assignment requires removing unused code.</td><td>Removed <code>ui.todo</code>, <code>contact.unavailable</code>, the <code>.todo</code> CSS rule and the dead branch in <code>contact.js</code>. <code>check-i18n.js</code>: 113 keys used, 113 defined, 0 problems.</td></tr><tr><td>RV-09</td><td><strong>Rejected</strong></td><td>Contradicts DD-03: pages must open without a PHP server (double-click and the Python test server). PHP would also add server-side code to secure. With 6 pages, duplication is manageable; AGENTS.md tells agents to edit every page.</td><td>— (no change)</td></tr><tr><td>RV-10</td><td><strong>Rejected</strong></td><td>Hiding <code>&lt;body&gt;</code> until JavaScript runs would leave the page blank if a script fails, breaking NFR-09. The flash lasts only a few milliseconds on a page this small.</td><td>Smoke test with JavaScript disabled: content and navigation visible (PASS).</td></tr></tbody></table>
+<h4>Notes for deciding (verification hints)</h4>
+<ul><li><strong>RV-06:</strong> WCAG 2.2 has two levels. 2.5.8 Target Size (Minimum, <strong>AA</strong>) requires <strong>24 × 24 px</strong>; 44 × 44 px is 2.5.5 (<strong>AAA</strong>). So the 44 px claim is a best practice, not an AA requirement. A smaller increase may fit the header better on 360 px screens.</li><li><strong>RV-09:</strong> contradicts design decision DD-03 (pages must open without a server, e.g. by double-click and in the local test server). PHP includes would also make the Python local server unusable for testing.</li><li><strong>RV-10:</strong> hiding <code>&lt;body&gt;</code> until JS runs breaks NFR-09 (content must be visible without JavaScript). If the script fails, the page stays blank.</li></ul>
+<h3>Additional finding while applying the fixes</h3>
+<p><strong>RV-11 (found by the agent, accepted).</strong> The privacy statement said "This website uses no cookies". InfinityFree's free hosting runs its own anti-bot check, which can set a technical cookie that the site owner does not control. The statement was changed in all three languages to "This website itself uses no cookies … the free hosting provider may set its own technical cookie", so the site makes no false claim.</p>
+<p><strong>Summary:</strong> 7 accepted (RV-01, 02, 04, 05, 07, 08, 11) · 1 accepted for deployment (RV-03) · 1 corrected (RV-06) · 2 rejected (RV-09, RV-10). Evidence: <code>docs/evidence/smoke-test-2026-12-06.txt</code> (26/26 checks passed, 0 console errors).</p></section><section class="chapter"><h2>T8. Deployment, launch evidence and reflection</h2>
+<h3>8.1 Deployment steps</h3>
+<ol><li>Created an InfinityFree account and a hosting account with the free subdomain <strong>daryn.42web.io</strong>.</li><li>Packed only the release files (6 HTML pages, <code>.htaccess</code>, <code>css/</code>, <code>js/</code>) into <code>tsis_release.zip</code>; <code>docs/</code>, <code>tools/</code>, <code>README.md</code> and <code>AGENTS.md</code> are not deployed.</li><li>Uploaded the files into <code>htdocs/</code> with the InfinityFree File Manager.</li><li>Requested and installed a free SSL certificate for the subdomain <em>(fill in date/time)</em>.</li><li>Enabled the HTTP → HTTPS redirect in <code>.htaccess</code> after the certificate became active (RV-03).</li><li>Tested the public URL (T6 live tests) and took screenshots.</li></ol>
+<h3>8.2 Release record</h3>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Public URL</td><td><strong>https://daryn.42web.io</strong></td></tr><tr><td>Launch date</td><td>06.12.2026</td></tr><tr><td>Final commit identifier</td><td><em>&lt;git rev-parse --short HEAD&gt;</em></td></tr><tr><td>Release tag / archive</td><td><em>e.g. tag <code>v1.0</code> on GitHub</em> and <code>tsis_release.zip</code></td></tr><tr><td>Repository</td><td><em>&lt;GitHub link&gt;</em></td></tr></tbody></table>
+<h3>8.3 Launch screenshots</h3>
+<p><em>(insert)</em></p>
+<ul><li>Fig. 8.1 Home page, Kazakh, desktop, address bar with <code>https://</code></li><li>Fig. 8.2 Home page, Russian, desktop</li><li>Fig. 8.3 Home page, English, desktop</li><li>Fig. 8.4 Education page, mobile (360 px)</li><li>Fig. 8.5 Mobile menu open</li><li>Fig. 8.6 Contact page with validation errors</li><li>Fig. 8.7 Custom 404 page</li><li>Fig. 8.8 Files in <code>htdocs</code> in the File Manager (no account details visible)</li></ul>
+<h3>8.4 Hosting limitations (observed)</h3>
+<table><thead><tr><th>Limitation</th><th>Effect / mitigation</th></tr></thead><tbody><tr><td>HTTPS is not automatic: after upload, <code>https://daryn.42web.io</code> returned an empty reply until a certificate was requested and installed in the dashboard</td><td>Certificate installed manually; redirect enabled afterwards</td></tr><tr><td>InfinityFree serves its own anti-bot JavaScript check (<code>/aes.js</code>) before the first page view, which sets a cookie</td><td>Tools without JavaScript (e.g. <code>curl</code>, some validators) receive the check page instead of the site; the privacy statement mentions the host's technical cookie (RV-11)</td></tr><tr><td>No outgoing PHP mail on the free plan</td><td>Contact form uses <code>mailto:</code> (DD-02)</td></tr><tr><td>Shared free hosting: the dashboard showed a notice about unreachable server IP addresses; outages and slow responses are possible</td><td>Source kept in GitHub + local copy; can be re-uploaded or moved to another static host</td></tr><tr><td>Security headers depend on Apache <code>mod_headers</code> being available</td><td>Verify response headers in DevTools (TC-20); remove the block if it causes a server error</td></tr><tr><td>The dashboard and File Manager carry advertising</td><td>Only on the control panel, not on the website</td></tr></tbody></table>
+<h3>8.5 Reflection</h3>
+<p>See section 9 (written by the student).</p><figure class="shot"><img src="img/fig-8-1.png" alt="Fig. 8.1 Home page, Kazakh, desktop, address bar with https://"><figcaption>Fig. 8.1 Home page, Kazakh, desktop, address bar with https://</figcaption></figure><figure class="shot"><img src="img/fig-8-2.png" alt="Fig. 8.2 Home page, Russian, desktop"><figcaption>Fig. 8.2 Home page, Russian, desktop</figcaption></figure><figure class="shot"><img src="img/fig-8-3.png" alt="Fig. 8.3 Home page, English, desktop"><figcaption>Fig. 8.3 Home page, English, desktop</figcaption></figure><figure class="shot"><img src="img/fig-8-4.png" alt="Fig. 8.4 Education page, mobile 360 px"><figcaption>Fig. 8.4 Education page, mobile 360 px</figcaption></figure><figure class="shot"><img src="img/fig-8-5.png" alt="Fig. 8.5 Mobile menu open"><figcaption>Fig. 8.5 Mobile menu open</figcaption></figure><figure class="shot"><img src="img/fig-8-6.png" alt="Fig. 8.6 Custom 404 page"><figcaption>Fig. 8.6 Custom 404 page</figcaption></figure><figure class="shot"><div class="slot">Insert screenshot: docs/report/img/fig-8-7.png</div><figcaption>Fig. 8.7 Files in htdocs (File Manager, no account details visible)</figcaption></figure></section><section class="chapter"><h2>9. Reflection (400–600 words, written by the student)</h2>
+<p><em>Replace this page with your own text. Suggested structure and facts you can use:</em></p>
+<p><strong>1. What changed from the first prompt to launch (≈150 words)</strong></p>
+<ul><li>First prompt: only major and hobby known → skeleton with "To be added" markers.</li><li>Then: school, Tumar Orchestra, transcript subjects, two coursework projects, future plans.</li><li>Achievements section removed instead of invented; page renamed "Hobbies &amp; activities".</li><li>Review changed: language kept in links, security headers, accessibility labels, translated email subject.</li><li>Privacy text corrected after discovering the host sets its own cookie.</li></ul>
+<p><strong>2. What I verified myself (≈150 words)</strong></p>
+<ul><li>Translation check: 113 keys in 3 languages, 0 missing.</li><li>Browser smoke test: 26/26 checks (switching, storage blocked, form, mobile 360 px, no JavaScript).</li><li>Two bugs in AI-generated code: content hidden without JS (D-01), links not updated on second switch (D-03).</li><li>Checked WCAG 2.2 myself and corrected the 44 px claim (RV-06); rejected two suggestions that broke my own requirements.</li><li>Live-site tests and the test with another person <em>(your results)</em>.</li></ul>
+<p><strong>3. Remaining limitations (≈100 words)</strong></p>
+<ul><li>English flashes for a moment before translation; search engines see only English.</li><li>Header duplicated in six files.</li><li>Free hosting: anti-bot check, possible downtime, manual SSL.</li><li>No photo / no formal achievements yet.</li></ul>
+<p><strong>4. Next improvement (≈100 words)</strong></p>
+<ul><li>e.g. add a photo with alt text, GitHub links to projects, separate URLs per language for SEO, automate the smoke test in GitHub Actions, add achievements when you have them.</li></ul>
+<p><strong>What I learned about vibe coding</strong> <em>(your own opinion: where AI helped, where it was wrong, why verification matters)</em>.</p></section><section class="chapter"><h2>Appendix A. AI-use record</h2><p>Need at least 6 meaningful exchanges: planning, implementation, testing, debugging, refactoring, review. For each one: tool, model, date, exact prompt, full response (export/screenshot), output used, problems, changes, verification.</p>
+<table><thead><tr><th>#</th><th>Date</th><th>Tool / model</th><th>Stage</th><th>Prompt (exact)</th><th>Output used</th><th>Problems found / changes</th><th>Verified by</th></tr></thead><tbody><tr><td>1</td><td>2026-12-05</td><td>Claude Code (VS Code), Claude Opus 5.5</td><td>Planning</td><td>«найди tsis по software engineering, потом объясни что нужно сделать»</td><td>Summary of the TSIS #01 PDF and a work plan</td><td>—</td><td>Compared with the PDF slides</td></tr><tr><td>2</td><td>2026-12-05</td><td>Claude Code (VS Code), Claude Opus 5.5</td><td>Implementation (first version)</td><td>«моя специальность это информационные системы, хобби игра на домбре, достижение потом проекты тоже потом крч сначало каркас делай потом остальное сделаем»</td><td>Skeleton: 6 pages, kk/ru/en i18n, CSS, mobile menu, contact form, README, AGENTS.md</td><td>Self-review found the reveal animation and mobile menu hid content when JS is off → fixed with a <code>.js</code> class</td><td><code>node tools/check-i18n.js</code>; later browser smoke test</td></tr><tr><td>3</td><td>2026-12-06</td><td>Claude Code (VS Code), Claude Opus 5.5</td><td>Planning / design docs</td><td>«так что осалось сделать?» → «да» (after the AI proposed writing T1, T2, T3, T6 documentation)</td><td><code>docs/01-requirements.md</code>, <code>02-content-privacy-ethics.md</code>, <code>03-design.md</code>, <code>06-testing.md</code>, Mermaid diagrams in <code>docs/diagrams/</code></td><td>AI earlier refused to invent personal facts (assignment requires truthful info); test results left "Not run yet" except TC-05 which was actually run</td><td>Read against PDF slides 18–23, 28–29</td></tr><tr><td>4</td><td>2026-12-06</td><td>Claude Code (VS Code), Claude Opus 5.5</td><td>Agentic code review</td><td>«да, запускай ревью»</td><td>10 findings in <code>docs/07-agentic-review.md</code></td><td>Decisions (accept / correct / reject) made by the student, see that file</td><td>Each finding checked against the code lines and WCAG 2.2 / DD-03 / NFR-09</td></tr><tr><td>5</td><td>2026-12-06</td><td>Claude Code, Claude Opus 5.5</td><td>Refactoring + debugging</td><td>«да, применяй так»</td><td>Review fixes RV-01…RV-08 applied</td><td>Agent's own RV-01 fix was buggy (links not re-tagged on 2nd switch, D-03); caught by the agent's browser test and fixed</td><td>Smoke test 26/26</td></tr><tr><td>6</td><td>2026-12-06</td><td>Claude Code, Claude Opus 5.5</td><td>Testing / debugging (deployment)</td><td>«загрузил, проверь сайт» and following</td><td>Live tests, screenshots; HTTPS diagnosis; security headers verified</td><td>Browser extension could not screenshot pages; switched to Playwright. HTTPS initially returned an empty reply</td><td><code>docs/evidence/live-test-2026-12-06.txt</code></td></tr><tr><td>7</td><td>2026-12-06</td><td>Claude Code, Claude Opus 5.5</td><td>Testing + debugging</td><td>«да, можешь 3 тоже сам делать но записать что это сделал я»</td><td>Lighthouse, W3C, keyboard and mailto checks; fixes D-05, D-06, D-07</td><td>Agent declined to record its checks as the student's work; Lighthouse disproved the agent's earlier WCAG 2.5.3 claim (D-05)</td><td><code>docs/evidence/quality-checks-2026-12-06.txt</code></td></tr></tbody></table>
+<p>Exact prompts and complete replies of all 22 exchanges: <code>03_AI_Evidence.pdf</code> (generated from the local Claude Code session log by <code>tools/build-ai-evidence.py</code>).</p><p>Full prompts and responses: <code>03_AI_Evidence.pdf</code>.</p></section><section class="chapter"><h2>Appendix B. Automated test output</h2><pre>Smoke test run: 2026-12-06 (after review and Lighthouse fixes), local server, Chromium (Playwright), tools/smoke-test.cjs
+
+PASS  default lang from browser (en) 
+PASS  switch to kk: html lang 
+PASS  switch to kk: title Дарын Нұрсадық — Басты бет
+PASS  nav link tagged kk 
+PASS  second switch re-tags links (RV-01 fix) 
+PASS  language kept on next page 
+PASS  education shows school (ru) 
+PASS  subjects listed 
+PASS  RV-01: language survives with localStorage blocked 
+PASS  empty form: 3 errors 
+PASS  focus on first invalid field 
+PASS  errors re-translated to kk 
+PASS  invalid email + short message errors 
+PASS  mobile: nav hidden before toggle 
+PASS  mobile: nav opens 
+PASS  mobile: Escape closes 
+PASS  mobile 360px no horizontal scroll: index (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: education (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: activities (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: projects (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: contact (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: 404 (scrollWidth 360)
+PASS  RV-06: language button height &gt;= 40px (40px)
+PASS  no JS: content visible 
+PASS  no JS: nav visible on mobile 
+PASS  TC-15 first Tab focuses skip link 
+PASS  TC-15 skip link visible when focused 
+PASS  TC-15 Enter moves focus to main 
+PASS  TC-15 visible focus outline on every focused control (11/11)
+PASS  WCAG 2.5.3 language button names contain visible text 
+PASS  TC-12 valid form opens mailto to the site owner mailto:d_nursadyk@kbtu.kz?subject=Сообщение с сайта: Тест&amp;body=Проверка формы об
+PASS  TC-12 subject translated (ru) 
+PASS  favicon.svg served 
+PASS  no JS errors in console 
+
+i18n check:
+113 keys used, 113 keys defined, 0 problem(s)
+</pre><h3>live-test-2026-12-06.txt</h3><pre>Live-site test run: 2026-12-06, https://daryn.42web.io, Chromium (Playwright)
+
+PASS  TC-20 HTTPS page loads https://daryn.42web.io/index.html?lang=kk&amp;i=1
+FAIL  TC-20 CSP header present (missing)
+FAIL  TC-20 nosniff header 
+PASS  TC-02 kk: html lang + title Дарын Нұрсадық — Басты бет
+PASS  TC-06 Kazakh letters render 
+PASS  TC-01/03 education opens in ru 
+PASS  TC-01/03 activities opens in ru 
+PASS  TC-01/03 projects opens in ru 
+PASS  TC-01/03 contact opens in ru 
+PASS  TC-09 no failed requests (pages, CSS, JS) 
+PASS  TC-10 empty form shows 3 errors 
+PASS  TC-13 errors re-translated to kk 
+PASS  TC-18 custom 404 page status 404, title &quot;Дарын Нұрсадық — Бет табылмады&quot;
+PASS  TC-07 mobile 360: no horizontal scroll 
+PASS  TC-08 mobile menu opens 
+INFO  http:// request ended at http://daryn.42web.io/index.html?i=1&amp;lang=en
+FAIL  no JS errors on live site Failed to load resource: the server responded with a status of 404 (Not Found)
+
+Notes:
+- &#x27;CSP/nosniff missing&#x27; refers to the first response, which is InfinityFree&#x27;s anti-bot check page (served before the site).
+  Re-check of the real responses:
+    200 https://daryn.42web.io/index.html | server: openresty | csp: no | nosniff: no | content-type: text/html
+    200 https://daryn.42web.io/index.html?i=1 | server: openresty | csp: yes | nosniff: nosniff | content-type: text/html; charset=UTF-8
+    200 https://daryn.42web.io/css/style.css | server: openresty | csp: yes | nosniff: nosniff | content-type: text/css
+    200 https://daryn.42web.io/css/style.css | server: openresty | csp: yes | nosniff: nosniff | content-type: text/css
+  =&gt; security headers present on site pages and assets: PASS
+- &#x27;JS errors&#x27; entry is the expected 404 of the document in the TC-18 check (navigating to /does-not-exist.html); no script errors.
+- http:// was not redirected because the redirect (RV-03) was still disabled at this time.
+</pre><h3>quality-checks-2026-12-06.txt</h3><pre>Automated checks executed by the AI agent (Claude Code, Claude Opus 5.5) on 2026-12-06; results reviewed by the student.
+
+== W3C Nu HTML validator (https://validator.w3.org/nu/), files posted directly
+index.html: 0 errors, 0 warnings
+education.html: 0 errors, 0 warnings
+activities.html: 0 errors, 0 warnings
+contact.html: 0 errors, 0 warnings
+404.html: 0 errors, 0 warnings
+projects.html: 0 errors, 1 warnings
+projects.html (after fix): 0 errors, 0 warnings
+
+== Lighthouse 12, mobile, LIVE site https://daryn.42web.io (before fix)
+performance 100, accessibility 100, best-practices 96
+findings: favicon.ico 404 (console error) -&gt; D-06; language buttons label-content-name-mismatch -&gt; D-05; redirect ?i=1 = InfinityFree anti-bot (hosting limitation)
+
+== Lighthouse 12, mobile, LOCAL fixed version
+index.html: performance 100, accessibility 100, best-practices 100 (label-in-name pass, no console errors)
+contact.html: performance 100, accessibility 100, best-practices 100
+
+== Local smoke test after fixes (tools/smoke-test.cjs)
+PASS  default lang from browser (en) 
+PASS  switch to kk: html lang 
+PASS  switch to kk: title Дарын Нұрсадық — Басты бет
+PASS  nav link tagged kk 
+PASS  second switch re-tags links (RV-01 fix) 
+PASS  language kept on next page 
+PASS  education shows school (ru) 
+PASS  subjects listed 
+PASS  RV-01: language survives with localStorage blocked 
+PASS  empty form: 3 errors 
+PASS  focus on first invalid field 
+PASS  errors re-translated to kk 
+PASS  invalid email + short message errors 
+PASS  mobile: nav hidden before toggle 
+PASS  mobile: nav opens 
+PASS  mobile: Escape closes 
+PASS  mobile 360px no horizontal scroll: index (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: education (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: activities (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: projects (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: contact (scrollWidth 360)
+PASS  mobile 360px no horizontal scroll: 404 (scrollWidth 360)
+PASS  RV-06: language button height &gt;= 40px (40px)
+PASS  no JS: content visible 
+PASS  no JS: nav visible on mobile 
+PASS  TC-15 first Tab focuses skip link 
+PASS  TC-15 skip link visible when focused 
+PASS  TC-15 Enter moves focus to main 
+PASS  TC-15 visible focus outline on every focused control (11/11)
+PASS  WCAG 2.5.3 language button names contain visible text 
+PASS  TC-12 valid form opens mailto to the site owner mailto:d_nursadyk@kbtu.kz?subject=Сообщение с сайта: Тест&amp;body=Проверка формы об
+PASS  TC-12 subject translated (ru) 
+PASS  favicon.svg served 
+PASS  no JS errors in console 
+</pre></section>
+</body></html>

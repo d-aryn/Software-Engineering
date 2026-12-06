@@ -1,0 +1,16 @@
+# AI-use log (summary; full prompts and replies in 03_AI_Evidence.pdf)
+
+Need at least 6 meaningful exchanges: planning, implementation, testing, debugging, refactoring, review.
+For each one: tool, model, date, exact prompt, full response (export/screenshot), output used, problems, changes, verification.
+
+| # | Date | Tool / model | Stage | Prompt (exact) | Output used | Problems found / changes | Verified by |
+|---|------|--------------|-------|----------------|-------------|--------------------------|-------------|
+| 1 | 2026-12-05 | Claude Code (VS Code), Claude Opus 5.5 | Planning | «найди tsis по software engineering, потом объясни что нужно сделать» | Summary of the TSIS #01 PDF and a work plan | — | Compared with the PDF slides |
+| 2 | 2026-12-05 | Claude Code (VS Code), Claude Opus 5.5 | Implementation (first version) | «моя специальность это информационные системы, хобби игра на домбре, достижение потом проекты тоже потом крч сначало каркас делай потом остальное сделаем» | Skeleton: 6 pages, kk/ru/en i18n, CSS, mobile menu, contact form, README, AGENTS.md | Self-review found the reveal animation and mobile menu hid content when JS is off → fixed with a `.js` class | `node tools/check-i18n.js`; later browser smoke test |
+| 3 | 2026-12-06 | Claude Code (VS Code), Claude Opus 5.5 | Planning / design docs | «так что осалось сделать?» → «да» (after the AI proposed writing T1, T2, T3, T6 documentation) | `docs/01-requirements.md`, `02-content-privacy-ethics.md`, `03-design.md`, `06-testing.md`, Mermaid diagrams in `docs/diagrams/` | AI earlier refused to invent personal facts (assignment requires truthful info); test results left "Not run yet" except TC-05 which was actually run | Read against PDF slides 18–23, 28–29 |
+| 4 | 2026-12-06 | Claude Code (VS Code), Claude Opus 5.5 | Agentic code review | «да, запускай ревью» | 10 findings in `docs/07-agentic-review.md` | Decisions (accept / correct / reject) made by the student, see that file | Each finding checked against the code lines and WCAG 2.2 / DD-03 / NFR-09 |
+| 5 | 2026-12-06 | Claude Code, Claude Opus 5.5 | Refactoring + debugging | «да, применяй так» | Review fixes RV-01…RV-08 applied | Agent's own RV-01 fix was buggy (links not re-tagged on 2nd switch, D-03); caught by the agent's browser test and fixed | Smoke test 26/26 |
+| 6 | 2026-12-06 | Claude Code, Claude Opus 5.5 | Testing / debugging (deployment) | «загрузил, проверь сайт» and following | Live tests, screenshots; HTTPS diagnosis; security headers verified | Browser extension could not screenshot pages; switched to Playwright. HTTPS initially returned an empty reply | `docs/evidence/live-test-2026-12-06.txt` |
+| 7 | 2026-12-06 | Claude Code, Claude Opus 5.5 | Testing + debugging | «да, можешь 3 тоже сам делать но записать что это сделал я» | Lighthouse, W3C, keyboard and mailto checks; fixes D-05, D-06, D-07 | Agent declined to record its checks as the student's work; Lighthouse disproved the agent's earlier WCAG 2.5.3 claim (D-05) | `docs/evidence/quality-checks-2026-12-06.txt` |
+
+Exact prompts and complete replies of all 22 exchanges: `03_AI_Evidence.pdf` (generated from the local Claude Code session log by `tools/build-ai-evidence.py`).

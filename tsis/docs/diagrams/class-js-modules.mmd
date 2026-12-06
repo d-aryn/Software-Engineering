@@ -1,0 +1,30 @@
+%% Class-style view of the JavaScript modules
+classDiagram
+    class Translations {
+        +Object kk
+        +Object ru
+        +Object en
+    }
+    class I18n {
+        -String[] SUPPORTED
+        -String DEFAULT_LANG
+        -detectLang() String
+        -apply(lang)
+        +t(key) String
+        +setLang(lang)
+    }
+    class Main {
+        -toggleMenu()
+        -closeOnEscape()
+        -revealOnScroll()
+    }
+    class ContactForm {
+        -String CONTACT_EMAIL
+        -validate(form) Object
+        -showErrors(form, errors)
+        -onSubmit(event)
+        -onLanguageChange()
+    }
+    I18n --> Translations : reads
+    ContactForm --> I18n : t(key)
+    I18n ..> ContactForm : languagechange event

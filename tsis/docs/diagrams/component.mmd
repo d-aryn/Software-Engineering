@@ -1,0 +1,33 @@
+%% Component diagram: static site on InfinityFree, everything runs in the browser
+flowchart LR
+    subgraph Host["InfinityFree (Apache, HTTPS)"]
+        HT[".htaccess<br/>UTF-8 · custom 404 · no directory listing<br/>security headers (CSP) · HTTPS redirect"]
+        subgraph Pages["HTML pages (structure + English fallback)"]
+            P1[index.html]
+            P2[education.html]
+            P3[activities.html]
+            P4[projects.html]
+            P5[contact.html]
+            P6[404.html]
+        end
+        CSS["css/style.css<br/>presentation"]
+        TR["js/translations.js<br/>content: kk / ru / en"]
+        I18N["js/i18n.js<br/>language detection & switching"]
+        MAIN["js/main.js<br/>mobile menu · animations"]
+        CF["js/contact.js<br/>validation · mailto"]
+    end
+
+    subgraph Browser["Visitor's browser"]
+        LS[("localStorage<br/>key: lang")]
+        MAIL["Visitor's email app"]
+    end
+
+    Pages --> CSS
+    Pages --> TR
+    Pages --> I18N
+    Pages --> MAIN
+    P5 --> CF
+    I18N -->|reads| TR
+    I18N <-->|saves / loads| LS
+    CF -->|uses SiteI18n.t| I18N
+    CF -->|mailto: link| MAIL

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.projects.title">Daryn Nursadyk — Projects</title>
+  <meta name="description" data-i18n-attr="content:meta.projects.desc" content="Personal website of Daryn Nursadyk, Information Systems student at KBTU.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/translations.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="projects">
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-i18n="ui.name">Daryn Nursadyk</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="ui.menu">Menu</button>
+      <nav id="site-nav" class="site-nav" data-i18n-attr="aria-label:ui.navLabel" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+          <li><a href="activities.html" data-i18n="nav.activities">Hobbies &amp; activities</a></li>
+          <li><a href="projects.html" aria-current="page" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:ui.langLabel" aria-label="Language">
+        <button type="button" data-lang="kk" lang="kk" aria-label="ҚАЗ, Қазақша">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-label="РУС, Русский">РУС</button>
+        <button type="button" data-lang="en" lang="en" aria-label="ENG, English">ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <h1 class="reveal" data-i18n="proj.title">Projects</h1>
+    <p class="lead reveal" data-i18n="proj.intro">Coursework projects from the Software Engineering course. Source code is not published because it is graded coursework.</p>
+
+    <div class="block reveal">
+      <article class="item">
+        <h2 id="proj-site-heading" data-i18n="proj.site.title">This personal website</h2>
+        <p data-i18n="proj.site.text">A static website in Kazakh, Russian and English, built with an AI coding assistant as the TSIS #01 assignment of the Software Engineering course. It covers requirements, UML design, testing and deployment on InfinityFree.</p>
+        <p class="tags">HTML · CSS · JavaScript · Mermaid · Git</p>
+      </article>
+      <article class="item">
+        <h2 data-i18n="proj.campus.title">Smart Campus: room availability checker</h2>
+        <p data-i18n="proj.campus.text">A one-page web app that filters campus rooms by number of attendees and required equipment and checks whether the chosen room is free at a given time. The booking rules are pure functions kept separate from the interface and are covered by unit tests and browser tests (Playwright). Software Engineering, assignments #04–#05; all data is fictional.</p>
+        <p class="tags">JavaScript (ES modules) · Node.js test runner · Playwright</p>
+      </article>
+      <article class="item">
+        <h2 data-i18n="proj.tasks.title">Task tracker: “Add task” feature</h2>
+        <p data-i18n="proj.tasks.text">A task list for students with full input validation, duplicate detection, a 20-task limit, sorting by due date and priority, and saving in the browser that keeps working even if the stored data is corrupted. Software Engineering, assignment #06.</p>
+        <p class="tags">JavaScript · localStorage · Node.js test runner</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><span data-i18n="ui.copyright">© 2026 Daryn Nursadyk</span> · <a href="contact.html#privacy" data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

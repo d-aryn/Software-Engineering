@@ -1,0 +1,40 @@
+TC-17 cross-browser run against http://localhost:8765 on 2026-12-06T15:53:38.785Z
+PASS  chromium 159.0.8154.6 desktop: home loads, no horizontal scroll (scrollWidth 1280)
+PASS  chromium 159.0.8154.6 desktop: switch to kk 
+PASS  chromium 159.0.8154.6 desktop: Contact URL keeps ?lang (/contact.html?lang=kk)
+PASS  chromium 159.0.8154.6 desktop: language kept on Contact 
+PASS  chromium 159.0.8154.6 desktop: empty form shows translated errors (3)
+PASS  chromium 159.0.8154.6 desktop: no JS errors 
+PASS  chromium 159.0.8154.6 phone: home loads, no horizontal scroll (scrollWidth 360)
+PASS  chromium 159.0.8154.6 phone: switch to kk 
+PASS  chromium 159.0.8154.6 phone: mobile menu opens 
+PASS  chromium 159.0.8154.6 phone: Contact URL keeps ?lang (/contact.html?lang=kk)
+PASS  chromium 159.0.8154.6 phone: language kept on Contact 
+PASS  chromium 159.0.8154.6 phone: empty form shows translated errors (3)
+PASS  chromium 159.0.8154.6 phone: no JS errors 
+PASS  webkit 27.2 desktop: home loads, no horizontal scroll (scrollWidth 1280)
+PASS  webkit 27.2 desktop: switch to kk 
+PASS  webkit 27.2 desktop: Contact URL keeps ?lang (/contact.html?lang=kk)
+PASS  webkit 27.2 desktop: language kept on Contact 
+PASS  webkit 27.2 desktop: empty form shows translated errors (3)
+PASS  webkit 27.2 desktop: no JS errors 
+PASS  webkit 27.2 phone: home loads, no horizontal scroll (scrollWidth 360)
+PASS  webkit 27.2 phone: switch to kk 
+PASS  webkit 27.2 phone: mobile menu opens 
+PASS  webkit 27.2 phone: Contact URL keeps ?lang (/contact.html?lang=kk)
+PASS  webkit 27.2 phone: language kept on Contact 
+PASS  webkit 27.2 phone: empty form shows translated errors (3)
+PASS  webkit 27.2 phone: no JS errors 
+PASS  firefox 159.0 desktop: home loads, no horizontal scroll (scrollWidth 1280)
+PASS  firefox 159.0 desktop: switch to kk 
+PASS  firefox 159.0 desktop: Contact URL keeps ?lang (/contact.html?lang=kk)
+PASS  firefox 159.0 desktop: language kept on Contact 
+PASS  firefox 159.0 desktop: empty form shows translated errors (3)
+PASS  firefox 159.0 desktop: no JS errors 
+PASS  firefox 159.0 phone: home loads, no horizontal scroll (scrollWidth 360)
+PASS  firefox 159.0 phone: switch to kk 
+PASS  firefox 159.0 phone: mobile menu opens 
+PASS  firefox 159.0 phone: Contact URL keeps ?lang (/contact.html?lang=kk)
+PASS  firefox 159.0 phone: language kept on Contact 
+PASS  firefox 159.0 phone: empty form shows translated errors (3)
+PASS  firefox 159.0 phone: no JS errors 

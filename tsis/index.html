@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.home.title">Daryn Nursadyk — Home</title>
+  <meta name="description" data-i18n-attr="content:meta.home.desc" content="Personal website of Daryn Nursadyk, Information Systems student at KBTU.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/translations.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-i18n="ui.name">Daryn Nursadyk</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="ui.menu">Menu</button>
+      <nav id="site-nav" class="site-nav" data-i18n-attr="aria-label:ui.navLabel" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+          <li><a href="activities.html" data-i18n="nav.activities">Hobbies &amp; activities</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:ui.langLabel" aria-label="Language">
+        <button type="button" data-lang="kk" lang="kk" aria-label="ҚАЗ, Қазақша">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-label="РУС, Русский">РУС</button>
+        <button type="button" data-lang="en" lang="en" aria-label="ENG, English">ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <section class="hero reveal">
+      <p class="eyebrow" data-i18n="home.eyebrow">Information Systems · KBTU</p>
+      <h1 data-i18n="home.hello">Hi, I'm Daryn</h1>
+      <p class="lead" data-i18n="home.intro">I study Information Systems at Kazakh-British Technical University. In my free time I play the dombra.</p>
+    </section>
+
+    <section class="cards reveal" aria-labelledby="explore-heading">
+      <h2 id="explore-heading" data-i18n="home.explore">Explore</h2>
+      <ul class="card-grid">
+        <li class="card"><a href="education.html"><h3 data-i18n="nav.education">Education</h3><p data-i18n="home.card.education">University, major, school and completed subjects</p></a></li>
+        <li class="card"><a href="activities.html"><h3 data-i18n="nav.activities">Hobbies &amp; activities</h3><p data-i18n="home.card.activities">Dombra and extracurricular activities</p></a></li>
+        <li class="card"><a href="projects.html"><h3 data-i18n="nav.projects">Projects</h3><p data-i18n="home.card.projects">What I have built and learned</p></a></li>
+        <li class="card"><a href="contact.html"><h3 data-i18n="nav.contact">Contact</h3><p data-i18n="home.card.contact">How to reach me and privacy statement</p></a></li>
+      </ul>
+    </section>
+
+    <section class="reveal" aria-labelledby="plans-heading">
+      <h2 id="plans-heading" data-i18n="home.plans.title">Future plans</h2>
+      <p data-i18n="home.plans.text">After my bachelor's degree I plan to apply for a master's programme, either at KBTU or abroad.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><span data-i18n="ui.copyright">© 2026 Daryn Nursadyk</span> · <a href="contact.html#privacy" data-i18n="footer.privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

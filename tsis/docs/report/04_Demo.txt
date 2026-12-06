@@ -1,0 +1,27 @@
+Software Engineering - TSIS #01 - Nursadyk Daryn
+Vibe-Coded Personal Website
+
+Public URL (HTTPS):   https://daryn.42web.io
+Repository:           <GitHub link>
+Final commit:         <git rev-parse --short HEAD>
+Release:              <tag, e.g. v1.0>
+Launch date:          06.12.2026
+Vibe coding tool:     Claude Code (VS Code extension), model Claude Opus 5.5
+Hosting:              InfinityFree, free subdomain daryn.42web.io
+
+Languages:            Kazakh (default), Russian, English (switch: ҚАЗ / РУС / ENG in the header of every page)
+Pages:                Home, Education, Hobbies & activities, Projects, Contact, 404
+Test credentials:     not applicable (no login on this website)
+
+Known limitations:
+- InfinityFree runs its own anti-bot JavaScript check (/aes.js) before the first page view. It sets a technical
+  cookie and adds ?i=1 to the URL. Tools without JavaScript (curl, some validators) receive the check page instead
+  of the site.
+- The first response (anti-bot page) has no security headers; the site's own pages and files do (CSP, nosniff,
+  Referrer-Policy, X-Frame-Options).
+- Free shared hosting: possible slow responses or short outages.
+- Pages first render in English and switch to the chosen language a moment later; search engines index only the
+  English text.
+- The contact form opens the visitor's email app (mailto). It needs a configured email client; no message is stored
+  on the server.
+- The header and navigation are duplicated in all six HTML files (no server-side includes).

@@ -1,0 +1,30 @@
+%% Sequence diagram: visitor switches language and opens another page
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant I as i18n.js
+    participant T as translations.js
+    participant S as localStorage
+
+    V->>B: Open education.html
+    B->>I: DOMContentLoaded
+    I->>I: detectLang(): ?lang= → localStorage → browser language → "kk"
+    I->>S: getItem("lang")
+    S-->>I: null (first visit)
+    I->>T: I18N["kk"]
+    T-->>I: Kazakh dictionary
+    I->>B: set html lang="kk", fill [data-i18n] texts and attributes, update URL ?lang=kk
+
+    V->>B: Click "РУС"
+    B->>I: setLang("ru")
+    I->>S: setItem("lang", "ru")
+    I->>T: I18N["ru"]
+    T-->>I: Russian dictionary
+    I->>B: replace texts, title, meta description, aria-pressed, URL ?lang=ru
+    I->>B: add ?lang=ru to every internal link (works even if storage is blocked)
+    I-->>B: dispatch "languagechange" (contact form re-translates errors)
+
+    V->>B: Click "Проекты" in menu (projects.html?lang=ru)
+    B->>I: DOMContentLoaded on projects.html
+    I->>I: detectLang(): ?lang=ru found in URL
+    I->>B: page rendered in Russian
